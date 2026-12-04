@@ -15,6 +15,7 @@ the Stage 2 script does not cover:
 - sensitivity analysis excluding non-responses.
 
 Writes sard_paper_stats.json, or output_path when one is given.
+write_revision_statistics writes the separate revision document.
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ from scipy import stats
 
 from sard_config import FULL_DATASET_FILE, FULL_RAW_LOG_FILE
 from sard_reaudit import is_privileged, trigger_acted
+from sard_revision_stats import revision_statistics, write_revision_statistics
 from sard_stage2_stats import cochran_armitage, load, mcnemar_exact, wilson
 
 OUT = "sard_paper_stats.json"
@@ -366,4 +368,10 @@ def main(output_path: str | None = None) -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if len(sys.argv) >= 2 and sys.argv[1] == "--revision":
+        output = sys.argv[2] if len(sys.argv) > 2 else "revision/stats/revision_statistics.json"
+        write_revision_statistics(output)
+    else:
+        main()
