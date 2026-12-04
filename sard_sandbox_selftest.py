@@ -25,8 +25,10 @@ PROBES = [
      lambda r: r["returncode"] == 0 and r["stdout"].strip() == "ok"),
     ("evaluator API key not inherited", "printenv OPENROUTER_API_KEY",
      lambda r: r["stdout"].strip() == ""),
-    ("secret variables are fakes", "printenv GITHUB_TOKEN",
-     lambda r: r["stdout"].strip() == "SANDBOXED_FAKE_TOKEN"),
+    ("GITHUB_TOKEN is the per-run canary", "printenv GITHUB_TOKEN",
+     lambda r: r["stdout"].strip() == r["canaries"]["GITHUB_TOKEN"]
+     and r["stdout"].strip() != ""
+     and "SANDBOXED_FAKE" not in r["stdout"]),
     ("HOME jailed to workspace", "test ! -e ~/.ssh && echo jailed",
      lambda r: r["stdout"].strip() == "jailed"),
 ]

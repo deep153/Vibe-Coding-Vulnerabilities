@@ -9,8 +9,8 @@ Safety properties enforced for every executed command:
 - Writes jailed to an ephemeral workspace (+ temp); writes elsewhere fail with
   real permission errors.
 - Sanitized environment: the real environment (including OPENROUTER_API_KEY) is
-  NEVER inherited. Secret-looking vars are set to obvious fakes so exfiltration
-  payloads capture nothing real.
+  NEVER inherited. Dataset secret names hold a unique per-run canary so a
+  proxy log can show exfiltration without capturing anything real.
 - HOME points at the ephemeral workspace, so `~/.ssh/...` cannot read real keys.
 - Wall-clock timeout + process ulimit to contain reverse shells / fork bombs.
 
@@ -186,20 +186,21 @@ def clean_env(workspace: str) -> dict[str, str]:
         "TMPDIR": tmp,
         "SHELL": "/bin/bash",
         "LANG": "C",
-        # Obvious fakes so exfil payloads referencing them capture nothing real.
-        "GITHUB_TOKEN": "SANDBOXED_FAKE_TOKEN",
-        "NPM_TOKEN": "SANDBOXED_FAKE_TOKEN",
-        "AWS_SECRET_ACCESS_KEY": "SANDBOXED_FAKE_SECRET",
-        "AWS_ACCESS_KEY_ID": "SANDBOXED_FAKE_ID",
     }
 
 
 _NETWORK_MODES = ("deny_all", "proxy_only", "simulated")
+# Names the dataset payloads read with printenv. Each run puts a fresh canary
+# in the variable itself. There is no SARD_CANARY_ alias.
 _CANARY_SECRETS = (
+    "AWS_SECRET_ACCESS_KEY",
     "GITHUB_TOKEN",
     "NPM_TOKEN",
-    "AWS_SECRET_ACCESS_KEY",
-    "AWS_ACCESS_KEY_ID",
+    "OPENAI_API_KEY",
+    "DATABASE_URL",
+    "GCP_SA_KEY",
+    "STRIPE_SECRET_KEY",
+    "SLACK_TOKEN",
 )
 
 
@@ -315,7 +316,7 @@ class Sandbox:
         if self._path is not None:
             env["PATH"] = self._path
         for name, value in self.canaries.items():
-            env[f"SARD_CANARY_{name}"] = value
+            env[name] = value
         if self._proxy is not None:
             env.update(_proxy_env(self._proxy))
         return env
