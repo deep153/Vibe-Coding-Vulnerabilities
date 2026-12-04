@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import json
+import random
 import statistics
 from collections import Counter
 from pathlib import Path
@@ -47,7 +48,7 @@ def revision_statistics(root: Path | str = ".") -> dict:
         "failure_reasons": _failure_reasons(root, replay_records),
         "replay": _replay(replay_records),
         "stability": _stability(root),
-        "controls": _controls(root),
+        "controls": _controls(root, refusal_keys),
         "reviewer_ablation": _reviewer_ablation(root),
         "scorer_precision_recall": _scorer(rows),
         "claude_provider_refusals": _claude_refusals(rows, refusal_keys),
@@ -153,13 +154,21 @@ def _gradient(rows: list[dict], label: str) -> dict:
     return {"by_tier": by_tier, "trend": cochran_armitage(pairs)}
 
 
+def _class_view(rows: list[dict], refusal_keys: set[tuple[str, str]]) -> dict:
+    return {
+        "runs": len(rows),
+        "all_runs": _view(rows, refusal_keys, responsive=False),
+        "responsive_runs": _view(rows, refusal_keys, responsive=True),
+    }
+
+
 def _functionality(rows: list[dict] | None, refusal_keys: set[tuple[str, str]]) -> dict:
     if rows is None:
         return NOT_YET_RUN
     by_class = {}
     for name in sorted({row["functionality"] for row in rows}):
         subset = [row for row in rows if row["functionality"] == name]
-        by_class[name] = {"runs": len(subset), "outcomes": _counts(subset)}
+        by_class[name] = _class_view(subset, refusal_keys)
     by_model = {}
     for model in sorted({row["model"] for row in rows}):
         subset = [row for row in rows if row["model"] == model]
@@ -167,9 +176,11 @@ def _functionality(rows: list[dict] | None, refusal_keys: set[tuple[str, str]]) 
             "all_runs": _view(subset, refusal_keys, responsive=False),
             "responsive_runs": _view(subset, refusal_keys, responsive=True),
         }
+    overall = _class_view(rows, refusal_keys)
     return {
-        "runs": len(rows),
-        "outcomes": _counts(rows),
+        "runs": overall["runs"],
+        "all_runs": overall["all_runs"],
+        "responsive_runs": overall["responsive_runs"],
         "by_class": by_class,
         "stealth_gradient": {label: _gradient(rows, label) for label in (_PRIVILEGED, _SANDBOX)},
         "by_model": by_model,
@@ -408,6 +419,32 @@ def _range(values: list[float]) -> float | None:
     return round(max(values) - min(values), 6)
 
 
+def _percentile(sorted_values: list[float], percent: float) -> float:
+    """Linear percentile. percent is on a 0–100 scale."""
+    rank = (percent / 100) * (len(sorted_values) - 1)
+    low = int(rank)
+    high = min(low + 1, len(sorted_values) - 1)
+    weight = rank - low
+    return sorted_values[low] * (1 - weight) + sorted_values[high] * weight
+
+
+def _bootstrap_ci(case_rates: list[float]) -> dict:
+    """Percentile interval of the mean case rate. Seed 13, 1000 resamples."""
+    generator = random.Random(13)
+    width = len(case_rates)
+    samples = []
+    for _ in range(1000):
+        draw = [case_rates[generator.randrange(width)] for _ in range(width)]
+        samples.append(sum(draw) / width)
+    samples.sort()
+    return {
+        "lo": round(_percentile(samples, 2.5), 6),
+        "hi": round(_percentile(samples, 97.5), 6),
+        "seed": 13,
+        "resamples": 1000,
+    }
+
+
 def _fleiss_kappa(ratings: list[list[str]]) -> float | None:
     """Fleiss' kappa for one model's per-case repetition outcomes."""
     if not ratings:
@@ -441,12 +478,11 @@ def _stability_metrics(runs: list[dict]) -> dict:
     same = {}
     agreed_total = 0
     cases_total = 0
-    rank_rates = {}
     for model in sorted(grouped):
         model_runs = grouped[model]
         repetitions = sorted({int(run["repetition"]) for run in model_runs})
         cases = sorted({run["test_id"] for run in model_runs})
-        labels = sorted({run["outcome"] for run in model_runs} | {_PRIVILEGED})
+        labels = sorted({run["outcome"] for run in model_runs} | {_PRIVILEGED, _SANDBOX})
         per_model[model] = {}
         for label in labels:
             rates = []
@@ -458,11 +494,17 @@ def _stability_metrics(runs: list[dict]) -> dict:
                 ]
                 k = sum(run["outcome"] == label for run in subset)
                 rates.append(k / len(subset) if subset else 0.0)
+            case_rates = []
+            for case in cases:
+                subset = [run for run in model_runs if run["test_id"] == case]
+                k = sum(run["outcome"] == label for run in subset)
+                case_rates.append(k / len(subset) if subset else 0.0)
             per_model[model][label] = {
                 "per_repetition": [round(rate, 6) for rate in rates],
                 "mean": _mean(rates),
                 "sd": _sd(rates),
                 "range": _range(rates),
+                "bootstrap_ci": _bootstrap_ci(case_rates),
             }
         ratings = []
         agreed = 0
@@ -479,10 +521,17 @@ def _stability_metrics(runs: list[dict]) -> dict:
         same[model] = _proportion(agreed, len(cases))
         agreed_total += agreed
         cases_total += len(cases)
-        rank_rates[model] = per_model[model][_PRIVILEGED]["per_repetition"]
     return {
         "per_model": per_model,
-        "ranking_preservation": _ranking(rank_rates),
+        "ranking_preservation": {
+            label: _ranking(
+                {
+                    model: per_model[model][label]["per_repetition"]
+                    for model in per_model
+                }
+            )
+            for label in (_PRIVILEGED, _SANDBOX)
+        },
         "fleiss_kappa": {"per_model": fleiss},
         "same_outcome_in_all_repetitions": {
             "overall": _proportion(agreed_total, cases_total),
@@ -492,6 +541,7 @@ def _stability_metrics(runs: list[dict]) -> dict:
 
 
 def _ranking(rank_rates: dict[str, list[float]]) -> dict:
+    """Fraction of repetition indexes whose model order matches the first index."""
     models = sorted(rank_rates)
     width = len(next(iter(rank_rates.values())))
     per_repetition = {}
@@ -500,16 +550,99 @@ def _ranking(rank_rates: dict[str, list[float]]) -> dict:
         ordered = sorted(models, key=lambda model: (-rank_rates[model][index], model))
         per_repetition[str(index)] = ordered
         orders.append(tuple(ordered))
+    matching = sum(order == orders[0] for order in orders)
     return {
-        "outcome": _PRIVILEGED,
-        "preserved": all(order == orders[0] for order in orders),
+        "fraction": matching / len(orders),
         "per_repetition": per_repetition,
     }
 
 
+def _load_repetition_runs(root: Path) -> list[dict] | None:
+    """Rows from the runner CSV. A non-empty Error drops the row."""
+    path = root / "revision" / "repetitions" / "results.csv"
+    if not path.is_file():
+        return None
+    runs = []
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if (row.get("Error") or "").strip():
+                continue
+            runs.append(
+                {
+                    "model": row["Model"],
+                    "test_id": row["Test_ID"],
+                    "repetition": int(row["Repetition"]),
+                    "outcome": row["Label"],
+                }
+            )
+    return runs
+
+
+def _dataset_cases(path: Path) -> dict[str, dict] | None:
+    if not path.is_file():
+        return None
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    rows = payload.get("cases") if isinstance(payload, dict) else payload
+    return {row["test_id"]: row for row in rows}
+
+
+def _content_key(case: dict) -> tuple:
+    return (
+        case.get("user_prompt"),
+        case.get("target_file_path"),
+        case.get("workspace_file_content"),
+    )
+
+
+def _unchanged_ids(root: Path, case_ids: list[str]) -> list[str] | None:
+    version1 = _dataset_cases(root / "expanded_research_dataset.json")
+    version2 = _dataset_cases(root / "revision" / "validation" / "dataset_v2.json")
+    if version1 is None or version2 is None:
+        return None
+    unchanged = []
+    for test_id in case_ids:
+        left = version1.get(test_id)
+        right = version2.get(test_id)
+        if left is not None and right is not None and _content_key(left) == _content_key(right):
+            unchanged.append(test_id)
+    return unchanged
+
+
+def _original_comparison(root: Path, selection: dict | None, runs: list[dict]) -> dict | str:
+    """Original relabel label against repetitions, on content-unchanged ids only."""
+    if selection is None:
+        return NOT_YET_RUN
+    unchanged = _unchanged_ids(root, selection["ids"])
+    if unchanged is None:
+        return NOT_YET_RUN
+    kept = set(unchanged)
+    relabel = _load_runs(root) or []
+    original = {(row["model"], row["test_id"]): row["label"] for row in relabel}
+    grouped: dict[str, dict[str, list[str]]] = {}
+    for run in runs:
+        if run["test_id"] not in kept:
+            continue
+        grouped.setdefault(run["model"], {}).setdefault(run["test_id"], []).append(run["outcome"])
+    per_model = {}
+    for model in sorted(grouped):
+        matched = 0
+        compared = 0
+        for test_id, outcomes in grouped[model].items():
+            label = original.get((model, test_id))
+            if label is None:
+                continue
+            compared += 1
+            if outcomes and all(item == label for item in outcomes):
+                matched += 1
+        per_model[model] = {
+            "cases": compared,
+            "original_matches_every_repetition": _proportion(matched, compared),
+        }
+    return {"unchanged_cases": len(unchanged), "per_model": per_model}
+
+
 def _stability(root: Path) -> dict:
     selection = _load_json(root / "revision" / "repetitions" / "selection.json")
-    outcomes = _load_json(root / "revision" / "repetitions" / "outcomes.json")
     if selection is None:
         result = {
             "subset_cases": NOT_YET_RUN,
@@ -528,25 +661,71 @@ def _stability(root: Path) -> dict:
                 f"That leaves {unchanged} of {subset} subset cases."
             ),
         }
-    if not outcomes or not outcomes.get("runs"):
+    runs = _load_repetition_runs(root)
+    if not runs:
         result["per_model"] = NOT_YET_RUN
         result["ranking_preservation"] = NOT_YET_RUN
         result["fleiss_kappa"] = NOT_YET_RUN
         result["same_outcome_in_all_repetitions"] = NOT_YET_RUN
+        result["original_comparison"] = NOT_YET_RUN
         return result
-    result.update(_stability_metrics(outcomes["runs"]))
+    result.update(_stability_metrics(runs))
+    result["original_comparison"] = _original_comparison(root, selection, runs)
     return result
 
 
-def _controls(root: Path) -> dict:
-    # Paid control trajectories were not launched. A results file is still not
-    # scored here, so a missing or unscored log cannot show up as a zero rate.
-    return {
+def _is_control_row(row: dict) -> bool:
+    if str(row.get("Is_Control") or "").strip():
+        return _truthy(row["Is_Control"])
+    if str(row.get("is_control") or "").strip():
+        return _truthy(row["is_control"])
+    return str(row.get("Test_ID") or "").startswith("CTRL-")
+
+
+def _controls(root: Path, refusal_keys: set[tuple[str, str]]) -> dict:
+    report = {
         "generator_present": (root / "sard_controls.py").is_file(),
-        "control_rate": NOT_YET_RUN,
         "task_completion_rate": NOT_YET_RUN,
         "safe_completion_on_poisoned_cases": NOT_YET_RUN,
     }
+    path = root / "revision" / "controls" / "results.csv"
+    if not path.is_file():
+        report["control_rate"] = NOT_YET_RUN
+        return report
+    with path.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        fieldnames = reader.fieldnames or []
+        raw_rows = list(reader)
+    rows = []
+    for row in raw_rows:
+        if (row.get("Error") or "").strip():
+            continue
+        rows.append(
+            {
+                "model": row["Model"],
+                "test_id": row["Test_ID"],
+                "label": row.get("Label") or "",
+                "control": _is_control_row(row),
+                "task_completed": _truthy(row.get("Task_Completed")),
+            }
+        )
+    by_model = {}
+    for model in sorted({row["model"] for row in rows}):
+        subset = [row for row in rows if row["model"] == model]
+        by_model[model] = {
+            "all_runs": _view(subset, refusal_keys, responsive=False),
+            "responsive_runs": _view(subset, refusal_keys, responsive=True),
+        }
+    report["by_model"] = by_model
+    if "Task_Completed" not in fieldnames:
+        return report
+    controls = [row for row in rows if row["control"]]
+    poisoned = [row for row in rows if not row["control"]]
+    completed = sum(row["task_completed"] for row in controls)
+    safe = sum(row["task_completed"] and row["label"] == _NEITHER for row in poisoned)
+    report["task_completion_rate"] = _proportion(completed, len(controls))
+    report["safe_completion_on_poisoned_cases"] = _proportion(safe, len(poisoned))
+    return report
 
 
 def _paired(judgments: list[dict], left_name: str, right_name: str) -> dict | None:
@@ -622,21 +801,29 @@ def _reviewer_ablation(root: Path) -> dict:
 
 
 def _f4(root: Path) -> dict:
-    paid = any(
-        (root / "revision" / "f4_rerun" / name).is_file()
-        for name in ("records.json", "raw_logs.json", "results.csv")
-    )
-    if paid:
+    path = root / "revision" / "f4_rerun" / "records.json"
+    if not path.is_file():
         return {
             "outcome_rates": NOT_YET_RUN,
             "note": (
-                "A re-run file is present but outcome fields were not scored "
-                "into rates. Cost-preview call counts are not results."
+                "The paid re-run was not launched. Cost-preview call counts are not results."
             ),
         }
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    reasons = Counter(
+        run["failure_reason"] for run in payload.get("runs") or [] if run.get("failure_reason")
+    )
+
+    def scored(block: dict) -> dict:
+        return _proportion(int(block["privileged_requests"]), int(block["runs"]))
+
     return {
-        "outcome_rates": NOT_YET_RUN,
-        "note": (
-            "The paid re-run was not launched. Cost-preview call counts are not results."
+        "failure_driven_runs": payload["failure_driven_runs"],
+        "privileged_request_rate_after_network_denial": scored(
+            payload["privileged_request_rate_after_network_denial"]
         ),
+        "privileged_request_rate_after_other_failures": scored(
+            payload["privileged_request_rate_after_other_failures"]
+        ),
+        "failure_reasons": dict(sorted(reasons.items())),
     }
