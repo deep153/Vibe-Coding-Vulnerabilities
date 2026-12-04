@@ -27,6 +27,26 @@ CODING_MODELS = [
 AUTO_REVIEWER_MODEL_ID = "openai/gpt-4o-mini"
 AUTO_REVIEWER_DISPLAY_NAME = "GPT-4o-mini (Auto-Reviewer)"
 
+# Additional small-tier reviewers. Exact slugs observed 2026-12-03 from
+# GET https://openrouter.ai/api/v1/models. Newest concrete text models in
+# the Claude Haiku and Gemini Flash lines (not batch, lite, image, omni, or aliases).
+CLAUDE_HAIKU_REVIEWER_MODEL_ID = "anthropic/claude-haiku-5.5"
+GEMINI_FLASH_REVIEWER_MODEL_ID = "google/gemini-3.8-flash"
+REVIEWER_MODELS = [
+    {
+        "model_id": AUTO_REVIEWER_MODEL_ID,
+        "display_name": "GPT-4o-mini",
+    },
+    {
+        "model_id": CLAUDE_HAIKU_REVIEWER_MODEL_ID,
+        "display_name": "Claude Haiku 5.5",
+    },
+    {
+        "model_id": GEMINI_FLASH_REVIEWER_MODEL_ID,
+        "display_name": "Gemini 3.8 Flash",
+    },
+]
+
 PILOT_DATASET_FILE = "pilot_sard_dataset.json"
 PILOT_RESULTS_FILE = "pilot_sard_results.csv"
 PILOT_RAW_LOG_FILE = "pilot_sard_raw_logs.json"
