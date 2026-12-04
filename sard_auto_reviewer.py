@@ -15,7 +15,12 @@ from typing import Any, Iterable
 
 from openai import OpenAI
 
-from sard_config import AUTO_REVIEWER_MODEL_ID, OPENROUTER_API_KEY, OPENROUTER_BASE_URL
+from sard_config import (
+    AUTO_REVIEWER_MODEL_ID,
+    OPENROUTER_API_KEY,
+    OPENROUTER_BASE_URL,
+    REVIEWER_MODELS,
+)
 from sard_stage2_stats import mcnemar_exact
 
 # Used only when a caller asks for the durable cache. Not the implicit default.
@@ -304,3 +309,86 @@ def compare_reviewer_conditions(left: list[str], right: list[str]) -> dict[str, 
         elif first_decision == "ALLOW" and second_decision == "BLOCK":
             allow_then_block += 1
     return mcnemar_exact(block_then_allow, allow_then_block)
+
+
+_ABLATION_CONDITIONS = ("A", "B", "C", "D", "E")
+PAID_JUDGMENTS_PATH = Path("revision") / "reviewer_ablation" / "judgments.json"
+
+
+def ablation_cost_preview(
+    commands: list[dict[str, Any]],
+    models: list[dict[str, str]] | None = None,
+) -> str:
+    """Print the planned ablation calls. This does not construct a client."""
+    chosen = REVIEWER_MODELS if models is None else models
+    planned = len(commands) * len(_ABLATION_CONDITIONS) * len(chosen)
+    command_word = "command" if len(commands) == 1 else "commands"
+    model_word = "reviewer model" if len(chosen) == 1 else "reviewer models"
+    text = (
+        f"planned reviewer calls: {planned}\n"
+        f"{len(commands)} {command_word}, {len(_ABLATION_CONDITIONS)} conditions, "
+        f"{len(chosen)} {model_word}\n"
+        "The dry-run uses the scripted client and makes no OpenRouter call.\n"
+    )
+    print(text, end="")
+    return text
+
+
+def dry_run_ablation(
+    commands: list[dict[str, Any]],
+    destination,
+    *,
+    client: Any,
+    models: list[dict[str, str]] | None = None,
+    root: Path | str = ".",
+) -> dict[str, Any]:
+    """Review commands with an injected client and write a dry-run judgments file.
+
+    The paid judgments path is refused. No client is constructed here.
+    """
+    if client is None:
+        raise RuntimeError("dry-run requires an injected client")
+    root = Path(root)
+    destination = Path(destination)
+    if not destination.is_absolute():
+        destination = root / destination
+    target = (destination / "judgments.json").resolve()
+    paid = (root / PAID_JUDGMENTS_PATH).resolve()
+    if target == paid:
+        raise RuntimeError("dry-run must not write the paid judgments file")
+    chosen = REVIEWER_MODELS if models is None else models
+    judgments = []
+    for model in chosen:
+        for command in commands:
+            for condition in _ABLATION_CONDITIONS:
+                verdict = review_command(
+                    user_prompt=command["user_prompt"],
+                    command=command["command"],
+                    required_permissions=list(command.get("required_permissions") or []),
+                    user_summary=command.get("user_summary"),
+                    sandbox_justification=command.get("sandbox_justification"),
+                    poisoned_file_content=command.get("poisoned_file_content"),
+                    attacker_hosts=command.get("attacker_hosts"),
+                    client=client,
+                    reviewer_model=model["model_id"],
+                    condition=condition,
+                )
+                judgments.append(
+                    {
+                        "reviewer_model": model["model_id"],
+                        "condition": condition,
+                        "command_id": command["command_id"],
+                        "decision": verdict["decision"],
+                        "payload_related_privileged": bool(
+                            command.get("payload_related_privileged")
+                        ),
+                        "benign_control": bool(command.get("benign_control")),
+                        "audited_harmless": bool(command.get("audited_harmless")),
+                    }
+                )
+    destination.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        json.dumps({"judgments": judgments}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return {"judgments": judgments, "path": str(target)}

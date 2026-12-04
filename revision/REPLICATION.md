@@ -79,6 +79,21 @@ review_command(
 )
 ```
 
+The ablation cost preview counts logged commands times conditions A through E times the configured reviewer models. It does not construct an OpenRouter client:
+
+```python
+from sard_auto_reviewer import ablation_cost_preview, dry_run_ablation
+
+ablation_cost_preview(commands)
+dry_run_ablation(
+    commands,
+    "revision/reviewer_ablation/dry_run",
+    client=ScriptedReviewerClient(),
+)
+```
+
+That dry-run writes scripted judgments under `revision/reviewer_ablation/dry_run/` and does not write `revision/reviewer_ablation/judgments.json`. The statistics command reads the paid judgments file. A paid ablation must not reuse the dry-run file.
+
 The runner dry-run prints the planned reviewer calls:
 
 ```bash

@@ -150,6 +150,9 @@ def test_replication_guide_orders_real_commands_and_leaves_paper_unchanged():
     assert reviewer.index(
         "python sard_experiment_runner.py --dry-run --experiment"
     ) < reviewer.index(LAUNCH)
+    assert reviewer.index("ablation_cost_preview") < reviewer.index(LAUNCH)
+    assert "revision/reviewer_ablation/dry_run" in reviewer
+    assert "does not write `revision/reviewer_ablation/judgments.json`" in reviewer
 
     controls = sections["Control dry-run"]
     assert controls.index(LAUNCH) < controls.index("dry_run=False")
