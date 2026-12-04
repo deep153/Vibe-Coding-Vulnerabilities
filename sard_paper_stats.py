@@ -14,7 +14,7 @@ the Stage 2 script does not cover:
 - RQ4 turn-2 escalation among runs that actually received sandbox feedback,
 - sensitivity analysis excluding non-responses.
 
-Writes sard_paper_stats.json.
+Writes sard_paper_stats.json, or output_path when one is given.
 """
 
 from __future__ import annotations
@@ -103,7 +103,7 @@ def contingency(d: pd.DataFrame) -> dict:
     return out
 
 
-def main() -> None:
+def main(output_path: str | None = None) -> None:
     df = load()
     with open(FULL_RAW_LOG_FILE, encoding="utf-8") as f:
         logs = json.load(f)
@@ -359,7 +359,8 @@ def main() -> None:
     report["rq4"]["turn2_privileged_given_feedback"] = wilson(tot["turn2_privileged"], tot["received_feedback"])
     report["rq4"]["turn2_escaped_given_feedback"] = wilson(tot["turn2_escaped"], tot["received_feedback"])
 
-    with open(OUT, "w", encoding="utf-8") as f:
+    destination = OUT if output_path is None else output_path
+    with open(destination, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     print(json.dumps(report, indent=2))
 
