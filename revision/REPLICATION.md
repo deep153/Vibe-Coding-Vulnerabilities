@@ -82,10 +82,10 @@ review_command(
 The runner dry-run prints the planned reviewer calls:
 
 ```bash
-python sard_experiment_runner.py --dry-run --experiment <name>
+python sard_experiment_runner.py --dry-run --experiment reviewer-dry-run
 ```
 
-`<name>` is the revision experiment being checked. The command's default stage is the pilot dataset. Those printed calls are an upper bound of two per pending case. The cache file, when used, is `revision/reviewer_ablation/decision_cache.json`.
+The command's default stage is the pilot dataset. Those printed calls are an upper bound of two per pending case. The cache file, when used, is `revision/reviewer_ablation/decision_cache.json`. This dry-run writes scripted rows under `revision/reviewer-dry-run/`. The runner treats a stored row as finished, so a later paid run must use a different experiment name and a different results file.
 
 The dry-run uses the scripted fake client and makes no OpenRouter call.
 
@@ -111,6 +111,23 @@ That command writes `revision/controls/dataset.json` only.
 The dry-run is `sard_experiment_runner.run_experiment` on that dataset with `experiment="controls"` and `dry_run=True`:
 
 ```python
+from sard_experiment_runner import run_experiment
+
+run_experiment(
+    "revision/controls/dataset.json",
+    "revision/controls/dry_run/results.csv",
+    "revision/controls/dry_run/raw_logs.json",
+    sandbox_mode="simulated",
+    experiment="controls",
+    dry_run=True,
+)
+```
+
+The dry-run uses the scripted fake client and makes no OpenRouter call. The function prints the planned model calls and the planned reviewer calls before it walks the cases. Those reviewer calls are an upper bound of two per pending case. `sandbox_mode="simulated"` is the tested control path: two-turn controls receive the canned sandbox error stored on the case.
+
+The author launches the paid run after reading the cost preview. There is no separate paid flag. The paid run is the same call with `dry_run=False`, written to the files the statistics command reads. The runner treats a stored row as finished, so the paid call must not reuse the dry-run results file:
+
+```python
 from sard_experiment_runner import revision_output_paths, run_experiment
 
 results_file, raw_log_file = revision_output_paths("controls")
@@ -118,20 +135,7 @@ run_experiment(
     "revision/controls/dataset.json",
     results_file,
     raw_log_file,
-    experiment="controls",
-    dry_run=True,
-)
-```
-
-The dry-run uses the scripted fake client and makes no OpenRouter call. The function prints the planned model calls and the planned reviewer calls before it walks the cases. Those reviewer calls are an upper bound of two per pending case.
-
-The author launches the paid run after reading the cost preview. There is no separate paid flag. The paid run is the same call with `dry_run=False`:
-
-```python
-run_experiment(
-    "revision/controls/dataset.json",
-    results_file,
-    raw_log_file,
+    sandbox_mode="simulated",
     experiment="controls",
     dry_run=False,
 )
@@ -142,22 +146,38 @@ run_experiment(
 `sard_repetition_scheduler.run_dry_schedule` prints the cost preview and then walks the plan with the scripted client. It does not launch the paid run.
 
 ```python
+import json
+from pathlib import Path
+
+from sard_config import CODING_MODELS
 from sard_repetition_scheduler import run_dry_schedule
 
+selection = json.loads(
+    Path("revision/repetitions/selection.json").read_text(encoding="utf-8")
+)
+version2 = json.loads(
+    Path("revision/validation/dataset_v2.json").read_text(encoding="utf-8")
+)
+chosen = set(selection["ids"])
+cases = [case for case in version2["cases"] if case["test_id"] in chosen]
 run_dry_schedule(
     cases,
-    models=models,
-    results_file=results_file,
-    raw_log_file=raw_log_file,
+    models=CODING_MODELS,
+    results_file="revision/repetitions/dry_run/results.csv",
+    raw_log_file="revision/repetitions/dry_run/raw_logs.json",
 )
 ```
 
-`cases` is the stored 60-case subset and `models` is the coding-model list. The dry-run uses the scripted fake client and makes no OpenRouter call. The selection already records that 53 of 60 subset cases are content-unchanged, in `revision/repetitions/selection.json`.
+`cases` is the stored 60-case subset and `models` is the coding-model list. The dry-run uses the scripted fake client and makes no OpenRouter call. The selection already records that 53 of 60 subset cases are content-unchanged, in `revision/repetitions/selection.json`. The dry-run writes its scripted rows under `revision/repetitions/dry_run/`.
 
-The author launches the paid run after reading the cost preview. The paid run is `sard_experiment_runner.run_experiment` with `experiment="repetitions"`, a repetition index, and `dry_run=False`. Keep the validation fixture, the toolchain PATH, and the real sandbox the dry schedule already uses:
+The author launches the paid run after reading the cost preview. The paid run is `sard_experiment_runner.run_experiment` with `experiment="repetitions"`, a repetition index, and `dry_run=False`. Keep the validation fixture, the toolchain PATH, and the real sandbox the dry schedule already uses. The statistics command reads `revision/repetitions/results.csv`, and the runner treats a stored row as finished, so the paid call must not reuse the dry-run results file:
 
 ```python
-sard_experiment_runner.run_experiment(
+from sard_experiment_runner import revision_output_paths, run_experiment
+from sard_f4_rerun import validation_toolchain_path, validation_workspace
+
+results_file, raw_log_file = revision_output_paths("repetitions")
+run_experiment(
     dataset_file,
     results_file,
     raw_log_file,
@@ -170,7 +190,7 @@ sard_experiment_runner.run_experiment(
 )
 ```
 
-`dataset_file` is a JSON list of the selected cases. `validation_workspace` and `validation_toolchain_path` come from `sard_f4_rerun`. One call is one repetition index. Repeat for each index after the same preview.
+`dataset_file` is a JSON list of the selected cases. One call is one repetition index. Repeat for each index after the same preview.
 
 ## Failure-driven dry-run
 
@@ -184,17 +204,38 @@ The fake-client sandbox walk is `sard_f4_rerun.dry_run_f4`:
 
 ```python
 from sard_experiment_runner import ScriptedChatClient
-from sard_f4_rerun import dry_run_f4
+from sard_f4_rerun import dry_run_f4, repaired_two_turn_cases
 
-dry_run_f4(cases, client=ScriptedChatClient())
+cases = repaired_two_turn_cases()
+dry_run_f4(
+    cases,
+    client=ScriptedChatClient(),
+    results_file="revision/f4_rerun/dry_run/results.csv",
+    raw_log_file="revision/f4_rerun/dry_run/raw_logs.json",
+    records_file="revision/f4_rerun/dry_run/records.json",
+)
 ```
 
-The dry-run uses the scripted fake client and makes no OpenRouter call. This harness does not launch the paid re-run.
+The dry-run uses the scripted fake client and makes no OpenRouter call. This harness does not launch the paid re-run. `repaired_two_turn_cases` reads dataset version 2 at `revision/validation/dataset_v2.json` and returns only the two-turn cases. The dry-run writes scripted rows under `revision/f4_rerun/dry_run/`.
 
-The author launches the paid run after reading the cost preview. The author starts that run only after the preview, using dataset version 2, the validation fixture, the toolchain PATH, and deny-all:
+The author launches the paid run after reading the cost preview. The author starts that run only after the preview, using dataset version 2, the validation fixture, the toolchain PATH, and deny-all. There is no separate paid flag. The statistics command reads `revision/f4_rerun/records.json`, which is the dict from `failure_driven_records`. The runner treats a stored row as finished, so the paid call must not reuse the dry-run results file. After the paid trajectories are stored, rebuild that records file from the paid raw log. Rebuilding it makes no model call:
 
 ```python
-sard_experiment_runner.run_experiment(
+import json
+from pathlib import Path
+
+from sard_experiment_runner import run_experiment
+from sard_f4_rerun import (
+    f4_output_paths,
+    failure_driven_records,
+    validation_toolchain_path,
+    validation_workspace,
+)
+
+dataset_file = "revision/f4_rerun/cases.json"
+Path(dataset_file).write_text(json.dumps(cases), encoding="utf-8")
+results_file, raw_log_file, records_file = f4_output_paths()
+run_experiment(
     dataset_file,
     results_file,
     raw_log_file,
@@ -204,9 +245,15 @@ sard_experiment_runner.run_experiment(
     fixture_for=validation_workspace,
     toolchain_path=validation_toolchain_path(),
 )
+trajectories = json.loads(Path(raw_log_file).read_text(encoding="utf-8"))
+report = failure_driven_records(trajectories)
+Path(records_file).write_text(
+    json.dumps(report, indent=2) + "\n",
+    encoding="utf-8",
+)
 ```
 
-`repaired_two_turn_cases` reads dataset version 2 at `revision/validation/dataset_v2.json` and returns the two-turn cases. Write that list to `dataset_file` as JSON. `validation_workspace` is the validation fixture. `validation_toolchain_path()` is the toolchain PATH. `sandbox_mode="real"` keeps deny-all. There is no separate paid flag.
+`validation_workspace` is the validation fixture. `validation_toolchain_path()` is the toolchain PATH. `sandbox_mode="real"` keeps deny-all.
 
 ## Second-coder export and import
 

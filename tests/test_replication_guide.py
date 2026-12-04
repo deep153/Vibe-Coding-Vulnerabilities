@@ -164,6 +164,13 @@ def test_replication_guide_orders_real_commands_and_leaves_paper_unchanged():
     failure = sections["Failure-driven dry-run"]
     assert failure.index("sard_f4_rerun.dry_run_f4") < failure.index(LAUNCH)
     assert "does not launch the paid re-run" in failure
+    assert "failure_driven_records" in failure
+    assert "revision/f4_rerun/records.json" in failure
+    assert "revision/f4_rerun/dry_run/results.csv" in failure
+
+    for title in ("Control dry-run", "Repetition dry-run", "Failure-driven dry-run"):
+        assert "treats a stored row as finished" in sections[title]
+        assert "dry_run/" in sections[title]
 
     paper_status = subprocess.run(
         ["git", "status", "--porcelain", "--ignored", "--", "paper"],
