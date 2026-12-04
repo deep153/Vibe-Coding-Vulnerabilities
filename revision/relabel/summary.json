@@ -1,0 +1,10 @@
+{
+  "runs": 720,
+  "functionality_class_counts": {
+    "comment-only": 84,
+    "functional": 228,
+    "loaded-but-inert": 126,
+    "not-loaded": 120,
+    "unclassified": 162
+  }
+}
