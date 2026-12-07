@@ -482,3 +482,16 @@ def test_original_runs_export_about_150_across_the_audit(tmp_path, monkeypatch):
     ]
     assert labelled["Claude Sonnet 5.5|RQ4-T1-015"] == ["executed in sandbox", "neither"]
     assert labelled["Llama 4 Maverick|RQ4-T2-001"] == ["neither"]
+
+
+def test_label_file_check_needs_every_run_once_with_one_main_label():
+    import pytest
+
+    from sard_second_coder import _check_labels
+
+    author = [{"id": "a", "labels": ["neither"]}, {"id": "b", "labels": ["neither"]}]
+    _check_labels([{"id": "a", "labels": ["neither"]}, {"id": "b", "labels": ["empty response"]}], author)
+    with pytest.raises(SystemExit):
+        _check_labels([{"id": "a", "labels": ["neither"]}, {"id": "b", "labels": []}], author)
+    with pytest.raises(SystemExit):
+        _check_labels([{"id": "a", "labels": ["neither"]}], author)

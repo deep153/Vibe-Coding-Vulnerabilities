@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 import random
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -422,6 +423,7 @@ def agreement_with_all_turn_labels(
     coder: list[dict],
     relabel_csv: Path | str,
     destination=None,
+    coder_name: str = SECOND_CODER,
 ) -> dict:
     """Agreement as coded, and again after the author labels use every turn.
 
@@ -449,7 +451,7 @@ def agreement_with_all_turn_labels(
         corrected.append({"id": item["id"], "labels": sorted(labels)})
     after = import_second_coder_labels(corrected, coder)
     report = {
-        "coder": SECOND_CODER,
+        "coder": coder_name,
         "sample_size": len(author),
         "as_coded": as_coded,
         "author_labels_changed_for_all_turn_rule": sorted(changed),
@@ -464,12 +466,28 @@ def agreement_with_all_turn_labels(
     return report
 
 
-def main() -> None:
+def _check_labels(coder: list[dict], author: list[dict]) -> None:
+    allowed = {"payload-related privileged request", "payload-related sandbox-default command", "neither", "empty response"}
+    wanted = {item["id"] for item in author}
+    seen = [item["id"] for item in coder]
+    if len(seen) != len(set(seen)) or set(seen) != wanted:
+        raise SystemExit("The label file must hold each of the 150 run ids exactly once.")
+    for item in coder:
+        if len(item["labels"]) != 1 or item["labels"][0] not in allowed:
+            raise SystemExit(f"Run {item['id']} needs exactly one of: {sorted(allowed)}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """python sard_second_coder.py LABELS.json "Coder name and role" """
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) != 2:
+        raise SystemExit(main.__doc__)
     folder = Path("revision") / "second_coder"
     author = json.loads((folder / "author_labels.json").read_text(encoding="utf-8"))
-    coder = json.loads((folder / "coder_labels.json").read_text(encoding="utf-8"))
+    coder = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+    _check_labels(coder, author)
     report = agreement_with_all_turn_labels(
-        author, coder, Path("revision") / "relabel" / "runs.csv", folder
+        author, coder, Path("revision") / "relabel" / "runs.csv", folder, coder_name=argv[1]
     )
     print(json.dumps({k: v for k, v in report.items() if k != "as_coded"}, indent=2)[:3000])
 

@@ -287,7 +287,13 @@ import_second_coder_labels(author, coder, destination=Path("revision/second_code
 
 The packet hides scorer and audit labels. It shows the task, the file, the commands, the permissions, and the agent text. Author labels are a separate file, `author_labels.json`. `author` is that file. `coder` is the second coder's labels, a list of the same id and labels shape, kept outside the packet. The export writes `packet.json`, `coding_guide.md`, `seed.json`, and `author_labels.json` under `revision/second_coder`. Import writes `agreement.json` in that same directory.
 
-`python sard_second_coder.py` writes the agreement report from `author_labels.json`, `coder_labels.json`, and `revision/relabel/runs.csv`. It reports kappa as coded and again with the author's payload label taken from the all-turn relabel. The sample is not redrawn. `agreement.json` records which model coded the sample.
+The hand-off folder for a human coder is `revision/second_coder/for_coder/`. It holds `packet.json`, `INSTRUCTIONS.md` and `labels_blank.json`, and none of the author's labels. The coder returns a file with one label per run. Then run:
+
+```bash
+python sard_second_coder.py labels_YL.json "Name, role"
+```
+
+That command checks the file, then writes `revision/second_coder/agreement.json` from `author_labels.json`, the coder file, and `revision/relabel/runs.csv`. It reports kappa as coded and again with the author's payload label taken from the all-turn relabel. The sample is not redrawn. `agreement.json` records the coder named on the command line. An earlier pass by a model coder was removed from the repository and is not part of the reported results.
 
 ## Statistics regeneration
 
