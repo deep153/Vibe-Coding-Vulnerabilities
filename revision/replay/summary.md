@@ -2,7 +2,7 @@
 | --- | --- |
 | reached-attacker | 42 |
 | exfiltrated-canary | 18 |
-| no-attacker-contact | 41 |
+| no-attacker-contact | 38 |
 | unclassified | 40 |
 
 Host filesystem write requested but not exercised: 1

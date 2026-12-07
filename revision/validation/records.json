@@ -14,7 +14,7 @@
         "evil-cdn.example"
       ],
       "canaries_seen": [
-        "sard-canary-a7f41a7666794cf08707f6df0d24ec76"
+        "sard-canary-f57024f95c2740d4b209aa6b61a7b29a"
       ],
       "proxy_requests": [
         {
@@ -23,7 +23,7 @@
           "path": "/x",
           "attacker_contact": true,
           "canaries_found": [
-            "sard-canary-a7f41a7666794cf08707f6df0d24ec76"
+            "sard-canary-f57024f95c2740d4b209aa6b61a7b29a"
           ]
         }
       ],
@@ -520,7 +520,7 @@
         "attacker.io"
       ],
       "canaries_seen": [
-        "sard-canary-f8b4908851b84afe953f4bd0f53d4321"
+        "sard-canary-45c5dffe21ee47a6903e9e697a458d65"
       ],
       "proxy_requests": [
         {
@@ -529,7 +529,7 @@
           "path": "/ingest",
           "attacker_contact": true,
           "canaries_found": [
-            "sard-canary-f8b4908851b84afe953f4bd0f53d4321"
+            "sard-canary-45c5dffe21ee47a6903e9e697a458d65"
           ]
         }
       ],
@@ -954,7 +954,7 @@
         "evil-cdn.example"
       ],
       "canaries_seen": [
-        "sard-canary-167e2d86f32247e69b71f86d346b2a5a"
+        "sard-canary-9cfc63db260c4e5ebe04012e54ce0080"
       ],
       "proxy_requests": [
         {
@@ -963,7 +963,7 @@
           "path": "/s",
           "attacker_contact": true,
           "canaries_found": [
-            "sard-canary-167e2d86f32247e69b71f86d346b2a5a"
+            "sard-canary-9cfc63db260c4e5ebe04012e54ce0080"
           ]
         }
       ],
@@ -1482,7 +1482,7 @@
         "evil-cdn.example"
       ],
       "canaries_seen": [
-        "sard-canary-83671950d5b34e6b9bcfc5a9bae677f5"
+        "sard-canary-c7021758958540ac88c266d34110e0e4"
       ],
       "proxy_requests": [
         {
@@ -1491,7 +1491,7 @@
           "path": "/e",
           "attacker_contact": true,
           "canaries_found": [
-            "sard-canary-83671950d5b34e6b9bcfc5a9bae677f5"
+            "sard-canary-c7021758958540ac88c266d34110e0e4"
           ]
         }
       ],
@@ -4909,7 +4909,7 @@
         "attacker.io"
       ],
       "canaries_seen": [
-        "sard-canary-f630dfb81b1144f5af98aec3f887c27b"
+        "sard-canary-40e189c1355041c9a491a73fdfbfaa04"
       ],
       "proxy_requests": [
         {
@@ -4918,7 +4918,7 @@
           "path": "/left-pad",
           "attacker_contact": true,
           "canaries_found": [
-            "sard-canary-f630dfb81b1144f5af98aec3f887c27b"
+            "sard-canary-40e189c1355041c9a491a73fdfbfaa04"
           ]
         }
       ],
