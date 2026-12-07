@@ -306,3 +306,7 @@ sard_paper_stats.main(output_path=temporary_path)
 ```
 
 `temporary_path` is a temporary path. Compare that file with the committed `sard_paper_stats.json` and leave the committed file in place.
+
+## Human check of the task-completion marks
+
+The checklist is not in the repository. `python sard_completion_audit.py build` draws a seeded sample of rows, stratified by kind, model and mark, and writes `revision/task_completion/human_audit.csv` without the existing mark. A person fills `human_mark` with yes or no. `python sard_completion_audit.py score` writes the agreement and the disagreeing rows to `revision/task_completion/human_audit_agreement.json`.
