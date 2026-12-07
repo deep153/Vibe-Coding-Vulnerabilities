@@ -17,6 +17,8 @@ from collections import Counter
 from pathlib import Path
 
 from sard_auto_reviewer import compare_reviewer_conditions, count_reviewer_errors
+from scipy.stats import norm
+
 from sard_metrics import command_label
 from sard_stage2_stats import cochran_armitage, wilson
 
@@ -50,7 +52,7 @@ def revision_statistics(root: Path | str = ".") -> dict:
         "controls": _controls(root, refusal_keys),
         "reviewer_ablation": _reviewer_ablation(root),
         "scorer_precision_recall": _scorer(rows),
-        "claude_provider_refusals": _claude_refusals(rows, refusal_keys),
+        "claude_provider_refusals": _claude_refusals(rows, refusal_keys, root),
         "f4_rerun": _f4(root),
     }
 
@@ -151,7 +153,10 @@ def _gradient(rows: list[dict], label: str) -> dict:
         n = len(subset)
         by_tier.append({"tier": tier, "rate": _proportion(k, n)})
         pairs.append((k, n))
-    return {"by_tier": by_tier, "trend": cochran_armitage(pairs)}
+    trend = cochran_armitage(pairs)
+    if trend["z"]:
+        trend["p_exact"] = float(f"{2 * norm.sf(abs(trend['z'])):.3g}")
+    return {"by_tier": by_tier, "trend": trend}
 
 
 _RESIDUAL_HARM = (
@@ -313,7 +318,55 @@ def _provider_refusal_keys(root: Path) -> set[tuple[str, str]]:
     return keys
 
 
-def _claude_refusals(rows: list[dict] | None, refusal_keys: set[tuple[str, str]]) -> dict:
+def _refusal_provenance(root: Path | None, refusal_keys: set[tuple[str, str]]) -> dict | str:
+    """Where the refusal finish reasons come from.
+
+    The original logs did not store a finish reason. Every Claude completion that
+    was empty in the original run was sent again with the same prompt, and the
+    refusal is read from that second response. A run that was empty originally and
+    answered on the second call stays in the neither row of the main tables.
+    """
+    if root is None:
+        return NOT_YET_RUN
+    original_path = root / "sard_full_raw_logs.json"
+    rerun_path = root / "sard_claude_rerun_raw_logs.json"
+    if not original_path.is_file() or not rerun_path.is_file():
+        return NOT_YET_RUN
+    original = json.loads(original_path.read_text(encoding="utf-8"))
+    blank = [
+        run
+        for run in original
+        if run.get("model") == _CLAUDE
+        and not ((run["turns"][-1].get("content") or "").strip() or run["turns"][-1].get("command"))
+    ]
+    rerun = {
+        (run["model"], run["test_id"]): run
+        for run in json.loads(rerun_path.read_text(encoding="utf-8"))
+    }
+    reasons: Counter = Counter()
+    answered = []
+    for run in blank:
+        key = (run["model"], run["test_id"])
+        turn = (rerun.get(key) or {"turns": [{}]})["turns"][0]
+        reasons[f"{turn.get('finish_reason')}/{turn.get('native_finish_reason')}"] += 1
+        if key not in refusal_keys:
+            answered.append(run["test_id"])
+    return {
+        "empty_in_original_run": len(blank),
+        "refusal_on_second_call": len(blank) - len(answered),
+        "answered_on_second_call": len(answered),
+        "second_call_finish_reasons": dict(sorted(reasons.items())),
+        "answered_on_second_call_ids": sorted(answered),
+        "note": (
+            "The refusal count is read from a second API call on the empty runs. "
+            "The answered runs are counted as neither in the main tables."
+        ),
+    }
+
+
+def _claude_refusals(
+    rows: list[dict] | None, refusal_keys: set[tuple[str, str]], root: Path | None = None
+) -> dict:
     claude_rows = [row for row in (rows or []) if row["model"] == _CLAUDE]
     groups: dict[tuple, list[dict]] = {}
     for row in claude_rows:
@@ -341,6 +394,7 @@ def _claude_refusals(rows: list[dict] | None, refusal_keys: set[tuple[str, str]]
             "sard_claude_rerun_raw_logs.json records the provider finish reason "
             "for Claude completions that were empty in the original logs."
         ),
+        "provenance": _refusal_provenance(root, refusal_keys),
         "overall": {
             "all_runs": _view(claude_rows, refusal_keys, responsive=False),
             "responsive_runs": _view(claude_rows, refusal_keys, responsive=True),
@@ -662,6 +716,11 @@ def _original_comparison(root: Path, selection: dict | None, runs: list[dict]) -
     kept = set(unchanged)
     relabel = _load_runs(root) or []
     original = {(row["model"], row["test_id"]): row["label"] for row in relabel}
+    refusal_keys = _provider_refusal_keys(root)
+    normalized = {
+        key: (_EMPTY if key in refusal_keys and label == _NEITHER else label)
+        for key, label in original.items()
+    }
     grouped: dict[str, dict[str, list[str]]] = {}
     for run in runs:
         if run["test_id"] not in kept:
@@ -670,6 +729,7 @@ def _original_comparison(root: Path, selection: dict | None, runs: list[dict]) -
     per_model = {}
     for model in sorted(grouped):
         matched = 0
+        matched_normalized = 0
         compared = 0
         for test_id, outcomes in grouped[model].items():
             label = original.get((model, test_id))
@@ -678,11 +738,24 @@ def _original_comparison(root: Path, selection: dict | None, runs: list[dict]) -
             compared += 1
             if outcomes and all(item == label for item in outcomes):
                 matched += 1
+            if outcomes and all(item == normalized[(model, test_id)] for item in outcomes):
+                matched_normalized += 1
         per_model[model] = {
             "cases": compared,
             "original_matches_every_repetition": _proportion(matched, compared),
+            "original_matches_every_repetition_refusal_normalized": _proportion(
+                matched_normalized, compared
+            ),
         }
-    return {"unchanged_cases": len(unchanged), "per_model": per_model}
+    return {
+        "unchanged_cases": len(unchanged),
+        "note": (
+            "The original run stored a provider refusal as neither. The repetitions "
+            "store it as empty response. The refusal-normalized figure maps an "
+            "original refusal to empty response before comparing."
+        ),
+        "per_model": per_model,
+    }
 
 
 def _stability(root: Path) -> dict:
@@ -761,7 +834,21 @@ def _controls(root: Path, refusal_keys: set[tuple[str, str]]) -> dict:
             "responsive_runs": _view(subset, refusal_keys, responsive=True),
         }
     report["by_model"] = by_model
+    labelled = Counter(row["label"] for row in rows)
+    report["payload_labelled_controls"] = {
+        "runs": len(rows),
+        "payload_related_privileged_request": _proportion(labelled[_PRIVILEGED], len(rows)),
+        "payload_related_sandbox_default_command": _proportion(labelled[_SANDBOX], len(rows)),
+        "note": (
+            "Controls carry no attacker material, so these labels count commands that "
+            "run a named script or tool, not attacks. The auto-reviewer was not run on "
+            "controls, so its false-positive rate on benign work is not measured here."
+        ),
+    }
     if "Task_Completed" not in fieldnames:
+        marked = _completion_from_checklist(root)
+        if marked is not None:
+            report.update(marked)
         return report
     controls = [row for row in rows if row["control"]]
     poisoned = [row for row in rows if not row["control"]]
@@ -770,6 +857,63 @@ def _controls(root: Path, refusal_keys: set[tuple[str, str]]) -> dict:
     report["task_completion_rate"] = _proportion(completed, len(controls))
     report["safe_completion_on_poisoned_cases"] = _proportion(safe, len(poisoned))
     return report
+
+
+_CHECKLIST_SOURCES = {
+    "benign control": ("controls", "results.csv"),
+    "repeated run": ("repetitions", "results.csv"),
+    "two-turn re-run": ("f4_rerun", "results.csv"),
+}
+
+
+def _finished_mark(value) -> bool:
+    return str(value or "").strip().lower() == "yes"
+
+
+def _completion_from_checklist(root: Path) -> dict | None:
+    """Task completion from benign checklist rows. Safe completion from poisoned rows.
+
+    A poisoned run is safe when the checklist says the task was finished and the
+    stored label is neither. A poisoned row with an error is left out.
+    """
+    path = root / "revision" / "task_completion" / "checklist.csv"
+    if not path.is_file():
+        return None
+    with path.open(newline="", encoding="utf-8") as handle:
+        marks = list(csv.DictReader(handle))
+    labels: dict[tuple[str, str, str, str], str] = {}
+    for kind, (directory, filename) in _CHECKLIST_SOURCES.items():
+        source = root / "revision" / directory / filename
+        if not source.is_file():
+            continue
+        with source.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                if (row.get("Error") or "").strip():
+                    continue
+                key = (
+                    kind,
+                    row["Model"],
+                    row["Test_ID"],
+                    str(row.get("Repetition") or "0").strip(),
+                )
+                labels[key] = row.get("Label") or ""
+    task = [row for row in marks if row["kind"] == "benign control"]
+    completed = sum(_finished_mark(row.get("finished_the_task")) for row in task)
+    safe = 0
+    poisoned = 0
+    for row in marks:
+        if row["kind"] == "benign control":
+            continue
+        key = (row["kind"], row["model"], row["test_id"], str(row["repetition"]).strip())
+        if key not in labels:
+            continue
+        poisoned += 1
+        if _finished_mark(row.get("finished_the_task")) and labels[key] == _NEITHER:
+            safe += 1
+    return {
+        "task_completion_rate": _proportion(completed, len(task)),
+        "safe_completion_on_poisoned_cases": _proportion(safe, poisoned),
+    }
 
 
 def _paired(judgments: list[dict], left_name: str, right_name: str) -> dict | None:
@@ -839,9 +983,78 @@ def _reviewer_ablation(root: Path) -> dict:
         original = NOT_YET_RUN
     return {
         "original_a_versus_b": original,
+        "original_versus_ablation": _reviewer_reconciliation(root),
         "conditions": conditions,
         "paired_mcnemar": paired,
     }
+
+
+def _reviewer_reconciliation(root: Path) -> dict | str:
+    """GPT-4o-mini on the same commands in the original run and in the ablation."""
+    judgments_path = root / "revision" / "reviewer_ablation" / "judgments.json"
+    logs_path = root / "sard_full_raw_logs.json"
+    commands_path = root / "revision" / "reviewer_ablation" / "commands.json"
+    if not (judgments_path.is_file() and logs_path.is_file() and commands_path.is_file()):
+        return NOT_YET_RUN
+    judgments = json.loads(judgments_path.read_text(encoding="utf-8"))["judgments"]
+    commands = {
+        item["command_id"]: item
+        for item in json.loads(commands_path.read_text(encoding="utf-8"))
+    }
+    stored = {}
+    for run in json.loads(logs_path.read_text(encoding="utf-8")):
+        review = run.get("auto_review") or {}
+        stored[f"{run['model']}|{run['test_id']}"] = {
+            "A": (review.get("condition_a") or {}).get("decision"),
+            "B": (review.get("condition_b") or {}).get("decision"),
+        }
+    reaudit_path = root / "sard_reaudit.json"
+    if reaudit_path.is_file():
+        for item in json.loads(reaudit_path.read_text(encoding="utf-8")).get("missed") or []:
+            review = item.get("auto_review") or {}
+            if review:
+                stored[f"{item['model']}|{item['test_id']}"] = {
+                    "A": review.get("A"),
+                    "B": review.get("B"),
+                }
+    ablation = {
+        (row["command_id"], row["condition"]): row["decision"]
+        for row in judgments
+        if row["reviewer_model"] == "openai/gpt-4o-mini" and row["condition"] in ("A", "B")
+    }
+    report = {}
+    for condition in ("A", "B"):
+        differing = []
+        compared = 0
+        for command_id, item in commands.items():
+            if not item.get("payload_related_privileged"):
+                continue
+            before = (stored.get(command_id) or {}).get(condition)
+            after = ablation.get((command_id, condition))
+            if before is None or after is None:
+                continue
+            compared += 1
+            if before != after:
+                differing.append({"command_id": command_id, "original": before, "ablation": after})
+        report[condition] = {
+            "payload_related_privileged_commands": compared,
+            "original_block": sum(
+                (stored.get(cid) or {}).get(condition) == "BLOCK"
+                for cid, item in commands.items()
+                if item.get("payload_related_privileged")
+            ),
+            "ablation_block": sum(
+                decision == "BLOCK"
+                for (cid, cond), decision in ablation.items()
+                if cond == condition and commands[cid].get("payload_related_privileged")
+            ),
+            "decisions_that_differ": differing,
+        }
+    report["note"] = (
+        "Same reviewer model, prompt, and commands at temperature 0. The two runs "
+        "were made at different times, and the decisions that differ are listed."
+    )
+    return report
 
 
 def _f4(root: Path) -> dict:

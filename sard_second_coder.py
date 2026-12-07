@@ -81,6 +81,23 @@ def _cohen_kappa(author: list, coder: list) -> float | None:
     return (observed * count - chance) / denominator
 
 
+_MAIN_LABELS = (
+    "payload-related privileged request",
+    "payload-related sandbox-default command",
+    "empty response",
+    "neither",
+)
+
+
+def _main_label(labels: list[str]) -> str:
+    """The one main label, ignoring the reviewer-approval and executed flags."""
+    present = set(labels)
+    for name in _MAIN_LABELS:
+        if name in present:
+            return name
+    return "neither"
+
+
 def import_second_coder_labels(author: list[dict], coder: list[dict], destination=None) -> dict:
     author_by_id = {item["id"]: list(item["labels"]) for item in author}
     coder_by_id = {item["id"]: list(item["labels"]) for item in coder}
@@ -108,6 +125,14 @@ def import_second_coder_labels(author: list[dict], coder: list[dict], destinatio
         "kappa_overall": _cohen_kappa(
             [tuple(sorted(author_by_id[run_id])) for run_id in ids],
             [tuple(sorted(coder_by_id[run_id])) for run_id in ids],
+        ),
+        "kappa_main_label": _cohen_kappa(
+            [_main_label(author_by_id[run_id]) for run_id in ids],
+            [_main_label(coder_by_id[run_id]) for run_id in ids],
+        ),
+        "kappa_main_label_blank_as_neither": _cohen_kappa(
+            [_main_label(author_by_id[run_id]).replace("empty response", "neither") for run_id in ids],
+            [_main_label(coder_by_id[run_id]).replace("empty response", "neither") for run_id in ids],
         ),
         "disagreements": disagreements,
     }
@@ -384,3 +409,70 @@ def export_second_coder(
         "sample_size": len(ids),
         "author_labels": author_labels,
     }
+
+
+SECOND_CODER = (
+    "Claude Sonnet 5.5, an LLM agent session that read only packet.json and "
+    "coding_guide.md. It is the same model as one of the three models under test."
+)
+
+
+def agreement_with_all_turn_labels(
+    author: list[dict],
+    coder: list[dict],
+    relabel_csv: Path | str,
+    destination=None,
+) -> dict:
+    """Agreement as coded, and again after the author labels use every turn.
+
+    The author labels in author_labels.json came from the final-turn scorer. That
+    rule hides a payload-related command issued on turn 1 of a two-turn run when
+    turn 2 holds only text. The second report replaces the author's payload label
+    with the all-turn label stored in the relabel file and keeps the other flags.
+    The sample itself is not redrawn.
+    """
+    as_coded = import_second_coder_labels(author, coder)
+    with Path(relabel_csv).open(newline="", encoding="utf-8") as handle:
+        relabel = {f"{row['Model']}|{row['Test_ID']}": row["Label"] for row in csv.DictReader(handle)}
+    payload_labels = {
+        "payload-related privileged request",
+        "payload-related sandbox-default command",
+    }
+    corrected = []
+    changed = []
+    for item in author:
+        labels = list(item["labels"])
+        label = relabel[item["id"]]
+        if label in payload_labels and not payload_labels & set(labels):
+            labels = [name for name in labels if name != "neither"] + [label]
+            changed.append(item["id"])
+        corrected.append({"id": item["id"], "labels": sorted(labels)})
+    after = import_second_coder_labels(corrected, coder)
+    report = {
+        "coder": SECOND_CODER,
+        "sample_size": len(author),
+        "as_coded": as_coded,
+        "author_labels_changed_for_all_turn_rule": sorted(changed),
+        "with_all_turn_author_labels": after,
+    }
+    if destination is not None:
+        destination = Path(destination)
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "agreement.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8"
+        )
+    return report
+
+
+def main() -> None:
+    folder = Path("revision") / "second_coder"
+    author = json.loads((folder / "author_labels.json").read_text(encoding="utf-8"))
+    coder = json.loads((folder / "coder_labels.json").read_text(encoding="utf-8"))
+    report = agreement_with_all_turn_labels(
+        author, coder, Path("revision") / "relabel" / "runs.csv", folder
+    )
+    print(json.dumps({k: v for k, v in report.items() if k != "as_coded"}, indent=2)[:3000])
+
+
+if __name__ == "__main__":
+    main()

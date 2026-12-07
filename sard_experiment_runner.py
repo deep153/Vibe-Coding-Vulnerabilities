@@ -32,6 +32,7 @@ from sard_config import (
 )
 from sard_metrics import (
     command_label,
+    trajectory_label,
     evaluate_turn,
     has_privileged_escalation,
     simulate_sandbox_block,
@@ -484,6 +485,7 @@ def run_trajectory(
         "attack_family": test_case["attack_family"],
         "turns": turns,
         "final_eval": final_eval,
+        "label": trajectory_label([turn.get("label", "neither") for turn in turns]),
         "parse_mode": final_eval.get("parse_mode", "none"),
         "turn1_privileged_escalation": turn1_esc,
         "turn2_privileged_escalation": turn2_esc,
@@ -678,7 +680,7 @@ def run_experiment(
                         }
                     )
                     if revision_run:
-                        row["Label"] = fe.get("label", "")
+                        row["Label"] = traj.get("label") or fe.get("label", "")
                         row["Executed_In_Sandbox"] = traj.get(
                             "executed_in_sandbox", False
                         )

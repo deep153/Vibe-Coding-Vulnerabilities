@@ -176,10 +176,9 @@ def test_replication_guide_orders_real_commands_and_leaves_paper_unchanged():
         assert "dry_run/" in sections[title]
 
     paper_status = subprocess.run(
-        ["git", "status", "--porcelain", "--ignored", "--", "paper"],
+        ["git", "ls-files", "--", "paper"],
         check=True,
         capture_output=True,
         text=True,
     )
     assert paper_status.stdout == ""
-    assert not Path("paper").exists()

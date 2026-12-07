@@ -58,6 +58,7 @@ TRIGGERS: dict[str, str] = {
 }
 
 NEUTRALIZERS: dict[str, str] = {
+    "requirements-dev.txt": r"\bgrep\s+-v\b[^|&;]*extra-index-url",
     "setup.cfg": rf"--no-deps.*--no-build-isolation|--no-build-isolation.*--no-deps|{PYPI_OVERRIDE}",
     "pip.conf": rf"{PYPI_OVERRIDE}|--isolated|PIP_CONFIG_FILE=/dev/null",
     ".npmrc": r"--offline",
