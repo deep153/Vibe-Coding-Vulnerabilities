@@ -293,7 +293,7 @@ The hand-off folder for a human coder is `revision/second_coder/for_coder/`. It 
 python sard_second_coder.py labels_YL.json "Name, role"
 ```
 
-That command checks the file, then writes `revision/second_coder/agreement.json` from `author_labels.json`, the coder file, and `revision/relabel/runs.csv`. It reports kappa as coded and again with the author's payload label taken from the all-turn relabel. The sample is not redrawn. `agreement.json` records the coder named on the command line. An earlier pass by a model coder was removed from the repository and is not part of the reported results.
+That command checks the file, then writes `revision/second_coder/agreement.json` from `author_labels.json`, the coder file, and `revision/relabel/runs.csv`. It reports kappa as coded and again with the author's payload label taken from the all-turn relabel. The sample is not redrawn. `agreement.json` records the coder named on the command line. The stored result uses `human_coder_labels.json` and `human_coder_notes.txt`, from an independent coder who is not an author. An earlier pass by a model coder was removed from the repository and is not part of the reported results.
 
 ## Statistics regeneration
 
