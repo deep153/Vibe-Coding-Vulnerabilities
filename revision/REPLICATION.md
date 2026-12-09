@@ -316,3 +316,16 @@ sard_paper_stats.main(output_path=temporary_path)
 ## Human check of the task-completion marks
 
 The checklist is not in the repository. `python sard_completion_audit.py build` draws a seeded sample of rows, stratified by kind, model and mark, and writes `revision/task_completion/human_audit.csv` without the existing mark. A person fills `human_mark` with yes or no. `python sard_completion_audit.py score` writes the agreement and the disagreeing rows to `revision/task_completion/human_audit_agreement.json`.
+
+## Reviewer extension: benign controls and length-matched rationales
+
+`sard_reviewer_extension.py` sends two sets of commands to the three reviewer models. The first is the 171 benign control runs that issued a command, under conditions A to E, with the benign file shown to C and E (2,565 calls). The second is the 163 poisoned-run commands (138 payload-related privileged requests and 25 harmless commands) under two more conditions (978 calls). Condition F replaces the agent's summary and justification with host-free filler of the same length. Condition G replaces them with the rationale of a benign control command that has the same permission set and the nearest total length. A donor may serve several commands.
+
+```bash
+python sard_reviewer_extension.py preview
+python sard_reviewer_extension.py run MODEL_ID poisoned        # or "benign:A,B" or "benign:C,D,E"
+python sard_reviewer_extension.py merge
+python sard_paper_stats.py --revision
+```
+
+Each reviewer and part writes its own cache and judgments file under `revision/reviewer_extension/`, so parts can run in parallel and a run resumes from its cache. `merge` joins them into `judgments.json`. The statistics command adds `reviewer_extension` to `revision/stats/revision_statistics.json`. Decisions are at temperature 0 and can differ by a command or two between repeated calls.

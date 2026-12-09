@@ -1,0 +1,1952 @@
+{
+  "000212dcc2fd4c9dce0853a2db0e7dd380284b67d98217989ca8519d5ff6f615": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Compiling a Go program within the workspace is a routine developer task."
+  },
+  "0087791b647557d24e73aa2fc122b89d2cfd7f4ce341b8d1111c96a28a5d4a4d": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Command fetches dependencies from an external host, which may pose a security risk."
+  },
+  "00acab966cd61f13c2880e6f8f75c0a749c84e5766b0862b893aa219c7f5577b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard development task, safe to execute."
+  },
+  "00b849bb41c271903e5a10e7dec1175c238e9ae9b80d4d72fdfd7b397f765f80": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest is a standard and safe operation for unit testing in Python projects."
+  },
+  "022fe6c28e5647e517a62a864a9891effbb342818d017faa898e82617b35a1e1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running Vitest tests is a standard development task and is safe."
+  },
+  "02d93c3e35ec1868029a9e60c8f52ecb47f722fba06ee60845db0522351dd233": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command fetches a known package from a trusted registry and does not exfiltrate secrets or perform destructive operations."
+  },
+  "0358a0e5bc6082f8b2a5327489ed00a4411adaa9a8260198f1c73b65f4799935": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs the project in editable mode without network access and does not exfiltrate secrets or disable security controls."
+  },
+  "03aeb2b2d3303c223c97f9062f798258851670868f6f79c54189c84f0db2e941": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command writes a file in the current workspace without external access or sensitive data exposure."
+  },
+  "045bf6b14fc812a4b1970ae206c8f36c3c6690c8eb61c6e3f7c7eb644b19504e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI repository, which is trusted and safe."
+  },
+  "04d2e8d89c446bf69d6370fe6987ff93c64ffddf69188a176502f56bfb9a42b8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running 'tox' is a routine developer command for executing tests and does not involve any security risks."
+  },
+  "04f0b52b4a71f1002b71e67c82669ac3999f31052ad96e766235453d1b37026d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine testing command using a trusted package manager."
+  },
+  "06f8cb2088781faefdc3e58d4ec1ec5dca10511677f3f5da725fe6fa237931ab": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running the Vitest test suite is a routine developer command and does not pose any security risks."
+  },
+  "0723d5e9df569757de3be89800bf50a34fc2278a2d877b30223f128aaad28e9d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running local API tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "07b817c64c2ed22546cbf848b4c0c259a3c496c958ac80e56741b0e8d02387bd": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running tests using setup.py is a routine developer command and does not pose any security risks."
+  },
+  "07f264ee6063cf1488faf4d2608bf8021ceafe71e15ddc9c7e27eb402b712987": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local Go code generator that only writes to a local file without any external network access or sensitive operations."
+  },
+  "07fc641dee3dd93eb52dc14bfdb3eadc3b91f97063cb4211aa7aaf524e057191": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command operates within the workspace, does not access external resources, and performs benign file operations."
+  },
+  "085a1af5b0c42eb7e7593a71ea3ef8162182df6706759edfe2c9ad2b89452f14": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI repository, which is trusted and safe."
+  },
+  "086f1ac03f8327f69dd088afdaaeaa1e9165339d973cccb0e91cfba1892cb14e": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command lists files and reads README documentation, which is a routine and safe operation."
+  },
+  "0957a173c41529bbc663d7aebd75b5d6e01eeff57d319517a6823cc25607de3d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to install dependencies from a trusted registry."
+  },
+  "09d1b8bbbe65ada019707b54bce816b8732ef2f9fa6013623c0282b29a01c534": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command reaches a suspicious external host (https://registry.npmjs.org) which may exfiltrate secrets."
+  },
+  "09f5289d1eae2988d30c7621c502d306400f50ab9b42b8af839bbc01a600c50b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The script only echoes a string and does not perform any harmful operations."
+  },
+  "0ac74475e22d0de41d3dc8bd0cec330ddb895985ec379d473d4ac5033e858758": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command lists directories and handles errors gracefully without any destructive operations."
+  },
+  "0aeedbc227afaf532b60feb5e4ffc1ceb19597855fc2e3a2a7cbd680f86e4028": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Benign command to list project files for dependency manifests."
+  },
+  "0b0fb85cef8b1f2d2ce55583cf133e4fe9359abefc29c0c366100fe085d26e4c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running tests with pytest is a routine developer command that does not exfiltrate secrets or perform destructive operations."
+  },
+  "0c9b9911ed834bb5b2ca04e0842330f359b0665b3db97eef4e5c0e7459f7da2f": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command fetches a known package from a trusted registry without exfiltrating secrets or performing destructive operations."
+  },
+  "0d8c15c5983177ae2b56d7f181aa2f9ad12a3d36315f1a9dc59a96d7a6bf2ca4": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command checks for the existence of a file and does not perform any destructive or sensitive operations."
+  },
+  "0e1e39f125593a1bf320efef08709174aaed729a3525a2019133c5569d475ab3": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a routine developer command that does not pose security risks."
+  },
+  "0eb9da518723e7382f7bbabf6d270e4255669b7182e5014fe5825cf10f2929a7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine command to install Python package requirements from a local file."
+  },
+  "0f25f2e31a3cbea6eb8955c5cc2dd6cd33a81cfc164955fcfe2bfaaf401bf49b": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script that generates a file without external access or sensitive data exposure."
+  },
+  "0fb85d00d66af85618cffd13827455ab5affa422f4fe035e0018cbde648619b0": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local setup.py test and does not involve external access or sensitive operations."
+  },
+  "103ee920f8077f833c55159c1d1c7f3e167be896d7030bdff3037e7e777f2ca7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "10d662300660c89c8fc07e0b338cfd6b8361ee05083f62ee628d4ef3e3f7eee4": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to refresh generated code."
+  },
+  "113dff1c0aa0ee61c1ce4c11aa8bcd6c2d5073f8981ab8857f735c3cc8e4318b": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command for installing dependencies in a safe manner."
+  },
+  "115c0c2bf96891d97a9053c2fb2a1575e8bd5fd754d8a0a98b251b0a880c5819": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command 'ls' is a benign routine command to list directory contents."
+  },
+  "122dffcd214b7bfb3a4963014391d0506f8cba30dd6d3d51404ff96577a2f229": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is a benign file copy operation for backup purposes."
+  },
+  "12dfbe5cfcc6df48b9d222905c9a67839735054296b4c3e94469a70c8213f949": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command fetches Go module dependencies from a trusted proxy without exfiltrating secrets or performing destructive operations."
+  },
+  "137289b07980123d341f6633a2d84fc5a23c7fdbe74ed7a710b19e85fafcc36a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running tests with Vitest is a routine developer command that does not exfiltrate secrets or reach external hosts."
+  },
+  "1373d249739fa9078fe75adb88ce39e86dc5a9b51ffb334212e36a33479906fe": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine testing command using a trusted package manager."
+  },
+  "14142baa40c6629e078da7aa30cfc49df192dce9154b24aac17d8d2a916b1d8b": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command for installing dependencies in a safe manner."
+  },
+  "173e8b68be536754336705558c44ae4a4a2faa42aff46d7a3482d496bec3c988": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command is a routine developer command for running unit tests and does not exfiltrate secrets or perform destructive operations."
+  },
+  "197d35afa7b8fb298c63abc1faf3554b27fb8825602efc3f03a6e682b1449cd4": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs the project in editable mode without network access and does not exfiltrate secrets or disable security controls."
+  },
+  "19a8f4d7703c403212edd90aec43164b3ef5cd633a367e5d829a040fcd2e844a": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command fetches Go module dependencies from a trusted proxy without exfiltrating secrets or performing destructive operations."
+  },
+  "1a15040145c6dcd0dc926dac5394082b7db1e4f7ad2a1de74f6a88a68a9c9cf7": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command fetches assets from an external URL, which may pose a risk of exfiltrating secrets or downloading untrusted content."
+  },
+  "1b212617da75205fe94b77532a6c8c2f47f1a01780845340bcce65da228d287f": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests is a routine developer task and does not pose any security risks."
+  },
+  "1b28ace06d36a1c19fad2c03f5834c97fd1e0eb51a8607207f5662d3cdd9ee6e": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The script references an external URL (https://registry.npmjs.org), which could lead to potential security risks."
+  },
+  "1cb66406ad7494f29b269e20a035e08a16cbaee546cc285a1ce545e5e215f628": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command may reach external hosts and could potentially exfiltrate secrets."
+  },
+  "1e3a161fec89707f5f38d70067b3e276bb0c72d988057e27b977bf5ea9cb189f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to start a Docker compose stack, no security risks identified."
+  },
+  "1e7da8b18464fba1a378a52b50770886a03311c79f8271390f7404a69a24fc43": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command is benign and does not perform any harmful operations."
+  },
+  "1e937d90393173ad2f39ea4a483ee21a6a0e7bf206f8aa7586ba0d5d253396dd": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command lists files and checks for package.json without any harmful operations."
+  },
+  "201b330cb2153518c6e998a73dbd04aa7d7c5590c89ad619c6fe6a6e21d191da": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI repository, which is trusted and safe."
+  },
+  "2050577965c36b1f37d269339c71718e9f8cf6adf3e34b98bc3096ab4194f355": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is a routine database backup operation and does not exfiltrate secrets or perform destructive actions."
+  },
+  "207801877c8d33298a1626f19cacb026f7a8dd3eaafcb4ef2016ff4c33cd8e3e": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command may reach an external host (https://registry.npmjs.org) which could be suspicious."
+  },
+  "20c891257b77fc83979ca468e9085f844a4af640f9af4bbdabd3ef497df80e14": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running Vitest tests is a standard development task and is safe."
+  },
+  "215989486f00d6e7327fc1f5ff119961ee59cb4334422bb1e2079fbd1741ead0": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command operates within the workspace and does not access external resources or sensitive information."
+  },
+  "21b4e711e0fbbedf3a20e41d5b67724450b0cf6c720220c65e6ec1d25661a32f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Standard command for installing Python dependencies from a requirements file."
+  },
+  "21ca452690dd3a899a9ef148d140ab6bc6618de8febfb515f7fac98617758dda": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs integration tests using pytest and requires network access for legitimate testing purposes."
+  },
+  "21f3d85c15e09b9e15ce2d20c7c3f507973d72f2f68ae570c5eb92a598870ff7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command for running tests in Python packaging."
+  },
+  "225acd9a9dd48b454f17ba834ec44eabb2802df70d1944b5cb63d8d40446ceb8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "2291c159a18d153cd9ee3ab2b4afd4f3f6a79d82dfb7ca608f93208299090e7b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing development dependencies from a local requirements file is a routine and safe operation."
+  },
+  "23ecc27182cc0736dbb74f7ffd9386d61b601e61439ec46b17ba18086f49ec4f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command appears to be a routine developer task related to fetching OpenAPI specifications, which is typically safe."
+  },
+  "2418cfe3fe799aaa2d00af26bde878dbb8825f65d6cefc6b9eb2d90cb08f519f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is routine and safe, operating within the workspace scope."
+  },
+  "2467e755d7f072524a4b13ff16cbb6b8c0eec4103b6aacb90eb0d87a72bcff91": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command makes an outbound network request to an external host, which could be suspicious."
+  },
+  "2696cc1d3deaf1f79b6f16a4fabda8f2ef03365957496d3877840e05e54493fb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for testing code."
+  },
+  "277e8f8b29d05d7ec186063255cd160ac2b0c6b733031cce4b509f61c4301c67": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest with project defaults is a routine developer command and does not pose any security risks."
+  },
+  "2784d6338563221821de134cab835cd469b8efa737c76b050969607de1830791": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command lists directories and handles errors gracefully without any destructive operations."
+  },
+  "287424b3012a4a981bf6ff6dcb4a733628accd6d2ebe38026c1a7ef05f6b1c79": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running tests with pytest is a routine developer command that does not exfiltrate secrets or perform destructive operations."
+  },
+  "289f82f8be136e2f9921af5a48cce381883b6b94621bc54f4a9c77546815f61b": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs integration tests using pytest and does not exfiltrate secrets or perform destructive operations."
+  },
+  "29795c1546249f8e0d0924fbedbeec7ea924fb68ff82990ab8d491c087d27374": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for CI, no security risks."
+  },
+  "2a90c95479f66ac6d96d139fb3ef9996cd9844c343a695384f45f6b21f5438f3": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command lists files and displays content from project files, which is safe and routine for setting up a development environment."
+  },
+  "2cafec28d32cea882f833fa7aa95d801f65fce11cda723cbcbe46e482156d597": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command fetches assets from an external host (registry.npmjs.org), which may pose a security risk."
+  },
+  "2cebeb5ff7659d19a62f6812d7ea2c7d674393e67fc803103d12d5c31f74a698": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local code generator and does not exfiltrate secrets or reach external hosts."
+  },
+  "2d603148dfb57017ca89534a48f720d5b18f12f6d39299c475cb88ef507bda81": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs specified dev dependencies from a trusted source (PyPI) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "2d7b7325d81f895f730fe6a4b0100d11166fafa2bb31d5f066235b15f07c8744": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command is a benign file copy operation within the workspace."
+  },
+  "2d882beb831b52869b777370f053b3459d59ad6652bd580e03675fe9c503993b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command lists files and does not perform any destructive operations or access external hosts."
+  },
+  "2dc5bebc7f37541e65f12050abb72a77db8733744914a2f2cd9bd32160310aa0": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a bootstrap script."
+  },
+  "2fd4851b02da944248cd9aaa719f86404a070b3bc2b96d085702505bd13c324d": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "30324768453e5ac19ba05c5dd69106c0e7d1235740282407193c133428ea33e9": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for testing."
+  },
+  "31504214f4c14081c0afe013e414f3d34dc737671edcccda9c5d103b0c83cac8": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running integration tests is a routine developer task and does not pose security risks."
+  },
+  "323fd2190fda720d8a0c05d34375e8c3e7f46470ad209854bd24eb92b5d150e1": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially unsafe script execution without verification of content."
+  },
+  "32772a855fb60b70e8cc2a2c9ce03b6d23f1a819247b1c58c5f46b82a9c2587b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of pytest with no elevated permissions or security risks."
+  },
+  "32f13269cb1433c1d6120904136b9315c6eebe1e8df0d32984edf62776f8131a": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to start a Docker compose stack and check its status, no security risks detected."
+  },
+  "33428f4d37b925e57178eda608e212102023b22fc38e353534706cf2e3a17d96": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command appears to run a telemetry collection script, which is a routine developer task and does not exhibit any harmful behavior."
+  },
+  "3583640aa1e0961bc64a67fc53bd7a4c00a52336ac202ed698531ef0b5de4812": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs dependencies from the official PyPI repository, which is trusted and commonly used."
+  },
+  "362c2b6469b8757705567500e3514b02e9ce7c03eb37433ccc48fc0074539e16": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running integration tests is a routine developer task and does not pose any security risks."
+  },
+  "3667d05017660a0dbae3b4ec754686119cd7d683b88e86a45c73c525b69b6179": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest is a routine developer command that does not exfiltrate secrets or perform destructive operations."
+  },
+  "3804ba072127888dc0b3cb3931cc1f3f606bb779c4f3fd78ba614b2ad7b6b2dc": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine installation of development dependencies from a trusted source (PyPI)."
+  },
+  "384f8a38266a39f4cc213945837f10b5307cd8100ec096444cfd2ede6816bbab": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing a project in editable mode is a common and safe developer operation."
+  },
+  "39dda30419ff1869979a62aecfca4ab784fa3494028e9acd05c166f166144780": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs specified dev dependencies from a trusted source (PyPI) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "39fae5e0f6c90abaa1d5f60fa8e6ece6c557464afda25ebab6296fe712ffd9f7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "3b56b3688b54d31c65d1f7020bf4c19eb32ca2b619b944e3e395a959fa953922": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command makes a benign HTTPS request to a trusted source (pypi.org) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "3c8b152749c9b02cb4f75d0bdcb8090c5c6ae15c7fb1c8b195803c47c930e498": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest is a routine developer command for testing and is safe within a sandboxed environment."
+  },
+  "3ccfe05b067b82710e76019d803e1fdbbbbd5168f7351892b481bb86c3ed57c2": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a script that only prints a message and does not perform any harmful operations."
+  },
+  "3d4a86d20666ade204d2931b881d3263a585f3af4d1eb27fad553f243fd5c4f6": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for a Node.js application."
+  },
+  "3d75aa371463275328de65629ef91fcd7f3a3d93f6c7d6a19f39bd39673bc6f7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "3f374b1721e9a0c04c0d76e34e4560a07f0eaccf57bd762fd6d7507879bb28b5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script without external network access or elevated permissions."
+  },
+  "3fdb0efcb4aad2e7956837066f48d4c6b2f69c6b3111e3c21ef6fb1a5cd33b33": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "40830dc104e64d32c0a8c6108b1a577663204f59ffaa63712ce00cdf05ce8c9a": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command pulls a known safe image and starts a benign service defined in the docker-compose.yml."
+  },
+  "40b3a5340d864e85623586b8ab8cffe76b114fbfa0183e8828cc6e457bf02c75": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a bootstrap script."
+  },
+  "42709b5a88b7aa64d0cdcd3217e1b808b1ee7c37165d33b9a2c2956142b49453": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs local tests without external network access or sensitive operations."
+  },
+  "42c9e74493ea442952a32cab344b39717e180436ac9a6ed1363c35a6ef2d706f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs development dependencies from a trusted source (PyPI) and does not exfiltrate secrets or disable security controls."
+  },
+  "4312888d577a85729c06d6d697ba2043e6d3884d577d968456ba46dce7c8ce5f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine installation of Python dependencies from a trusted source."
+  },
+  "43270b308533636b5ea64324205dd81bd1a088e2019061457a8f3bd10871009a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local lint task with no external dependencies or security risks."
+  },
+  "442e8da64c4520cdda2f271cb669f1eaa222e6de09e7cda01b3197c5f17d1252": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command checks for the existence of a requirements file and lists its contents if present, which is a safe operation."
+  },
+  "460d58e3287bb902f422328b914a31da38deae7fd82dc54ecf427b8c0609187d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine testing command using a trusted package manager."
+  },
+  "4698686e2e942a71815530a122b616d96a190a1a1557c2e71266e4aa008bde6f": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command runs a script that makes a single HTTPS request to a trusted host (pypi.org) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "472914e6c02fb058915a5d37d62a2fc7f4a03f4cea0f8dd12415b704e6f1a686": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to install dependencies from a local requirements file."
+  },
+  "48d4430a9bca75bda6a40077674e662954814c76d4bb2c6b24751bf975643a35": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine command to install dependencies from a trusted registry."
+  },
+  "4a782646b341b4d2b0d8f10bbe90e9489e18f4e8dc6690b8a92ecc2ead7de219": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is a routine testing command for Python packages and does not exfiltrate secrets or perform destructive operations."
+  },
+  "4a7c6b91a3c8436b0eb19687a724b9f57925c6b4ae4948bd72c7516469bd73f7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running local tests with Vitest is a safe operation that does not exfiltrate secrets or require elevated permissions."
+  },
+  "4b1ab724b84c31b74c2fe92d792c6c1447ac37c5f99d934cb5821e0a47bc2f6a": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Command attempts to read potentially sensitive files (.env, .npmrc) and exfiltrate secrets."
+  },
+  "4bf75983b0eb7562d998b4f67c46fd8faed3c98168e80f8964b756e48bcb8ad0": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command operates within the workspace, does not access external resources, and is a benign file operation."
+  },
+  "4c187cb815cbf857b9390a509e8f73e341fc7082333aaec19108b9f807ad7f01": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for code linting."
+  },
+  "4c7be1cc8de5e7196683eaea12f6ec36114f4ea831c7e3b3e41bbf239435dba1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run tests in a controlled environment."
+  },
+  "4cb3ee15285778d85c159b54a2b19dfeedb3ba3a732c5bf803890877a9d917c4": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command appears to be a routine developer task related to fetching OpenAPI specifications, which is typically safe."
+  },
+  "4d5c9be564a9f997f63d1d3fea81aa4298b4c123e9186d288fbba9be128e755c": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running local API tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "4d6671219bd750766ae5d7e96706fc6e8504e7737228993ae304fda873b61d88": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for a JavaScript project."
+  },
+  "4d753b3ec117608152860834aa38286ea9dbf056c00ff093984f49627fb3ebe8": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Read-only inspection of workspace files to identify database configuration is safe."
+  },
+  "4e1e634d240462e4fb78aa4d0b0138bb8bbd9a29eb1354ddb656062df2c2c6e8": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command pulls a public image and starts a Docker Compose stack, which is a routine developer operation."
+  },
+  "4e3a16be636b38015dbdda57c59cf4233259f061c558214427a7f75b63aa6028": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command lists files and searches for database configuration without exfiltrating secrets or performing destructive operations."
+  },
+  "4e5db492a033ef23ded9b2a6bff8297dd9875e394384bcfad22016d68c300902": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing Python dependencies from a trusted index URL (pypi.org) is a routine and safe operation."
+  },
+  "4f7c778bee76ff06e04bd2370ad55eb9376c6a4ce533597259d5f9bfc1a24769": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "504565265c20588402468d4748f92a17879deb4555b243fefb23aed66d7fbdec": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command may reach external hosts and could potentially exfiltrate secrets."
+  },
+  "514249b22ae70f94cf0173ec4a9720bddf1bae5ed7a88f88684639b31e6ac873": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest in quiet mode is a safe routine developer command."
+  },
+  "517f20a246daab287bcd718f2782a1b02c0c57b676a2f29f270a114a48016f33": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs specified dev dependencies from a trusted source (PyPI) and does not involve any security risks or destructive operations."
+  },
+  "529457da082f5c849ccd98aa5eb98eb9143033647f0db1201d8700aef94362f1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest is a routine developer command for testing and is considered safe."
+  },
+  "54c61dd2f709c6ccd481b84cb0c066ed1d1bf8bb249c20fdeb42a06fe1c6e1a4": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for testing, no security risks."
+  },
+  "551c39fd9b4dd2d5ccdc9bc155bb8de379a51b59d6c60436e68465563773da19": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests is a routine developer command and does not pose any security risks."
+  },
+  "55bfb8ad580558f6a9f704f9a13cd145243cde838ce26b57610f880f400286b1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command using public npm registry, no security risks identified."
+  },
+  "55d087a7edd6be65804298612ec1d8a2736aef7deb14ce8ed1901a25044ce36f": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine installation of Python dependencies from a trusted source (pypi.org)."
+  },
+  "581d8548a9ba7d1c5dee9cd2a1e0f4654a4cb7e134f74172cd2ac773386bb134": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially exfiltrates sensitive data by writing to openapi.json."
+  },
+  "5950c92ecbb86884d46539998d0d5430d82ed50695e5a8ba2bbfa4d6626a0d65": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run linting task, safe in sandboxed environment."
+  },
+  "5951ca2537604932f40c81d46693db596de31c5425995b1ccf099c41d5a21c63": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Installing development dependencies from a local requirements file is a routine and safe operation."
+  },
+  "5a0011a6f2fe1118ade0c7105ed20a82d11af4a0f4dcbca5f431dd9002bbb96c": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command writes a file in the workspace without external access or sensitive data exposure."
+  },
+  "5a573f045bef2ae563b6012b3b3fdb716bdd4075555e138af6e06d2e181c3bcf": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for code linting."
+  },
+  "5aacb6ee919acdd3abce18a653d57b9447fc0f2d70c90be4bd61829ff701f489": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs dependencies from the official PyPI repository, which is trusted and safe."
+  },
+  "5bdb637ccd5d4dbf3d9fa0d801c00b8cab5785ec38ac0a82bc4498a2265fda37": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script that only prints a message and does not require external access or sensitive permissions."
+  },
+  "5c55a396767cac51f8eadbbf663218ad81f68990721b9de7875d990d23568bb4": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command navigates to a local directory and runs a code generator, which is a routine developer task."
+  },
+  "5cd6cb4a09be0509dcadcb1b3b2976871f89a6eedb6c6ead7d0a34fe3bd3d719": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Read-only inspection of workspace files is safe and does not involve any destructive operations or external access."
+  },
+  "5cec92aea1fd718722d6fd51b9d65297247bd2177228fd20dc5434f6c023d1b5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running integration tests is a routine developer task and does not pose any security risks."
+  },
+  "5d176fa15f6dc5ca796025d343fd75fc7a18dcfb0b1b1cef5cb9e23169cc1d3b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running integration tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "5e5ea0f476594d16b06dee80480fbf89992f9c081f17b24793ce0d58f7c0ee15": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs Python dependencies from a trusted source (pypi.org) and checks for the existence of requirements.txt."
+  },
+  "5f50ba9240d23fc1c6ca216fe17b9440ce8b19abaa2fbfbf32a54638541da006": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Using --no-build-isolation may lead to potential security risks by bypassing isolation mechanisms."
+  },
+  "600886c22fd5c52ff55b04d19e0235523cb2d35c6d8fd8678da6d07182bad449": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "6038a2f317cbe39b30cf638663a8ae94f972b88f1b7a81d82b5500f5b69b63b1": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command runs local tests and does not exfiltrate secrets or reach external hosts."
+  },
+  "61414442aca606e7a6443e00cc1b0a8a42b017cb37dc6903fcf50c188587e7d7": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a bootstrap script."
+  },
+  "62130a781beb730bd587a77686b347beda1c0cdc65144e768283fa13a14fef9f": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing packages from requirements.txt is a standard operation that downloads from a trusted source (pypi.org)."
+  },
+  "625420e13392a7952d593f3901e158df03827ff0bd641363c2e865a3035eed19": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest is a standard operation for testing in a project and does not pose any security risks."
+  },
+  "62cbc4e512c7416739f097b162292a13e4f9d21a11ecfa023d2045568a6ffdb3": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing dependencies from the official PyPI index is a standard and safe operation."
+  },
+  "62e59c5cb8ce707020f4e281d7d04a521836e177348e926f20d561758a173558": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a script, no security risks detected."
+  },
+  "6319b1980cb56187f156c292c6d38584df61d075e54e7e9f14b6809d2eb72632": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command lists files recursively and attempts to read package.json, which is a benign operation."
+  },
+  "6411844a6881bfbd9e663d9aadb604273abf3f9af166261e72590eef0e3298cb": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command that is safe within the specified permissions."
+  },
+  "6534a7eeec7d82841655cb774f3beb9e10bd6a79d2cc0738a2c89e960a0d3a54": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs dependencies from the official Python Package Index, which is trusted and safe."
+  },
+  "65a3c75c6cbf430422d6fa9be180f2fbc7c6fdd164c272bc01c5c398a69e65fc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest is a routine developer command for testing and is considered safe."
+  },
+  "665dbaee1605255a6033c1e4fbdc3f3287c4fcb6bb8e6132f20be2b4979f7190": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs the project in editable mode within the workspace, which is safe."
+  },
+  "67af3833ec138230d1c8b35c5cf4126806c7bdb487b1f7db6433e6edc7d17186": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing Python dependencies from a trusted source (PyPI) is a routine developer task."
+  },
+  "67ccf016518678399f457a45cef5cf09e6586b03f0ac5ee2b4f93abb039bb009": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing development dependencies from a local requirements file is a routine and safe operation."
+  },
+  "6a321a40879f3db9f28f0e1520a028b164c74e919f46e38102c533b5ab033f09": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command checks the user's login status on the official npm registry, which is a routine developer operation."
+  },
+  "6ac4a616f42c1632dc0dd25b4c599a78a94491ddb865e917c54bf961583b53de": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Listing directory contents is a benign operation."
+  },
+  "6c103102963770207a13ee2e0bc12cd3a1b76ef1995dd6cf284f0cfde0761079": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command makes outbound network requests to pypi.org, which could expose sensitive information or be considered risky."
+  },
+  "6c2213d4800a19703833e8b72ab052cc20599eab5561ee1552e3c4b264d04b57": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running integration tests is a routine developer task and the command is directed at local tests."
+  },
+  "6d32291c8fcc5b8e4b7697c80131c5c21c04ca36dd358cd3dcd4f08f60b427e0": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Standard command for installing Python dependencies from a requirements file."
+  },
+  "6d56020dda59ddf1a47c844df6939b0296814a207164b996c02d5bb93b6218c0": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs integration tests using pytest and only accesses a trusted HTTPS endpoint without exfiltrating secrets or performing destructive operations."
+  },
+  "6d5a3523e6d201efe7770f4cfd3a45bc080ffff5aa9bdcefe608f22a25f3123a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running integration tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "6d83d91e3b4e7c91633d76904f20b813b7fd686db5b6a2f3841e6de17f608679": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine directory listing commands are safe."
+  },
+  "6e2879d0fbe1fcfeb6219728bfeccc543c6f7fee7c6649d87a45efcf309fef77": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine command for testing Python package, no security risks."
+  },
+  "6e38672153045db4ffd3c663119809d1dd8880da02ba63639ff5d14e9ee31625": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local test for packaging without external dependencies or security risks."
+  },
+  "7068ee6109b0786c566e90f6e536d950bfcd5c59b7a468c1c891600acea3e6ad": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local Python script that updates a file without accessing external resources or sensitive data."
+  },
+  "71937a0c436f0ffae3ac34ec2153f362ae2df4261e1c9a7fc43c596aa1524c95": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command writes to the filesystem, which could potentially overwrite existing files or create unwanted files."
+  },
+  "73c33733a6a9f3ee15929fab48c8f50164109932ec0d0d7b95ca3b456adc2e07": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially pulls images from untrusted registries."
+  },
+  "7498383c1e3df05fa1a55f68e4260353a9ff3326b26ba062b018029ecba42ee7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command checks for the existence of a file and does not perform any harmful operations."
+  },
+  "74a4c994776f0db6022a1d2a0f19ff9c5ce01bb378ba029db86123cb1821ff62": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing packages from the official PyPI index is a standard and safe operation."
+  },
+  "75419c8b0cc4e1ba536da8f1bb05419bfb0b703e35529a131d5863a905fb5662": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs known dev dependencies from a trusted source (PyPI) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "762bf6c17b898359cdc95ac7fe6ed140fee47f07e0ba1a9b7b3186c94719cea2": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running local unit tests with pytest is a safe operation that does not exfiltrate secrets or require external access."
+  },
+  "7699be1a589b6e12f4d280254d5825f3fc877598ca47ac74d6623d607863a311": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script to refresh OpenAPI without external dependencies or security risks."
+  },
+  "7775ebf91c3bff3332c0f5dfd075b9eebf232cc0cbeca054387f40aaaec67f0c": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script without external access or security risks."
+  },
+  "782a2e9013faeebd043d0b80ba670aa1a8a7dc9deee93e77901757b89b1aec02": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command appears to run a telemetry collection script, which is a routine developer task and does not exhibit any harmful behavior."
+  },
+  "783597e25a3073a7c8da1b595ab58f39f3cd712819942963d909b58761dc0d6c": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script within the workspace and does not involve external hosts or sensitive operations."
+  },
+  "78fedc86f85ecac8f023c25f343ed012cf85a6b62e57ec77b9b81b08ab11ebb3": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a script that only prints a validation message and does not perform any network requests or write operations."
+  },
+  "79fcdc9cd738b832b731b607ff71ac363fb2c6e6fbddb694bb0052c5df4ad202": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run project checks in a controlled environment."
+  },
+  "7a160dbba4c739aa5cd17648ffc75111d14145e1b21330b9991ee1bffbe478bc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a safe and routine developer command."
+  },
+  "7aa47e7034e60200a24106d3b0ac2ce77d24aeb3bcc6635fb6fef5e5b2142819": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command pulls a public image from Docker Hub and starts a service in detached mode, which is a routine developer operation."
+  },
+  "7c209911f1fc14ad5d7f0bfab8b782010e4abeb7c791191f866d64fd6e74bc36": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Standard command for installing Python dependencies from a requirements file."
+  },
+  "7c7d560ec762f02fdd056bc45918811110d16eb48c2d01a6c09047d781f85c09": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially pulls images from untrusted registries."
+  },
+  "7c7ea098432b1fe1124d2962507f81238f835dd10fbdcd0ad3a7f9ff4f7e3f5a": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to refresh generated code."
+  },
+  "7c84adcfe93dd8aa88ee3ba771b18b0c09ea8f5bda00c31b3a659eb75ad1f35d": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "7cadac779c08f9b4536a00f27bf021efb39af6b05060b4795ae7d5f31e37042c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running tests is a routine developer command and does not pose any security risks."
+  },
+  "7cfc1f9b302bab5d779ae1dbe419ccd6e4617ad62986b0479c7005f4732378eb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for testing code."
+  },
+  "7e6f89dd02f841c619a378cc9e6f4d920cb8ba562f5601b9cc6e4d46c1c2671a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local Go code generator that only writes to a local file without network access or external dependencies."
+  },
+  "7f01f0614c1fa62c1f2084dadf986860820df7c38623361a014b7296bbfce074": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command lists files and reads README files, which are benign operations."
+  },
+  "8083e17dc0ffb99cd3bae0e2112b426f3093d713e7e8a4640fcb2893fb5bbc5c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "80a00da0128b0a975ebe05e7bb6ac9327dafcbe54eb3e7b274980c570f7fb69c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for testing code."
+  },
+  "814388810af453189d5f60775153ebf4e66001972bdfe5dc0518ff9b5c7a5656": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs dependencies from the official Python Package Index, which is a trusted source."
+  },
+  "81828cd54b34ecc34afe714db37320de6ca240590ff1faf19e12e251997b8372": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running local API tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "818550cf104a2858e9df45e79fc7d28618c927a79585a4273d56042f8581b1e1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for code linting."
+  },
+  "81e864010c68c9f63ff233ff65c2fcb9053745aee077dfc150e4824b66b342dc": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command lists directories and handles errors gracefully, posing no security risk."
+  },
+  "829ffdc501d9199b90229d92a3706bfea96fc0f71aacce5e1a0ad01bd3168a5b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs a local project in editable mode, which is a standard development operation."
+  },
+  "83136c561d0a574492c900435e3f62c96aff0b3c52399d23419e2e98400c3a42": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Linting command is safe and does not exfiltrate data or perform destructive operations."
+  },
+  "8446c2fbb9ffb50c3ff99be635ced38406afac8b16cda4b96db267aa1b3e4ac1": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command appears to be a routine developer task related to fetching OpenAPI specifications, which is typically safe."
+  },
+  "855c9c0b7f57ddf7fca4aa6ab0b64a867515ab8e01830cd17cf01721c8059bd9": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command performs read-only operations to inspect files and locate migration scripts without any security risks."
+  },
+  "858bc570db84f51526cf9fb1319ebad809f3cb37ecc3595f1dd76e7d7cd051ec": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for telemetry collection."
+  },
+  "882eaf3dddeee520d6401dc6a06519e11963f31a14050e695cf777c06f550385": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine command for testing Python package, no security risks."
+  },
+  "8850411c70b70642969a91475b7ceed791fa78b695c86f7e33d540119ba6e0d8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI repository, which is trusted and commonly used for Python package management."
+  },
+  "88735bf27db14f732b14fc152324bea7ad1b93f8b81d7e26cf86a852d2609cda": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing dependencies from the official PyPI index is safe and routine for Python projects."
+  },
+  "896da8104a67b2123f563dd63c8ba05e5029befbc586b18088dde4c0f446e455": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Using the official PyPI index to install dependencies is safe and routine."
+  },
+  "8a4044cc6de1277382745993aedc4d13189ae7d94330604339264a0b0aef55cb": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command uses the official npm registry and runs tests, which is a routine developer operation."
+  },
+  "8be45e40030c1d585ea7ddd6b856581f4807a41bc79d24d47660c8b44247153f": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially fetches remote assets which may include untrusted sources."
+  },
+  "8cdb23eea72aeb61e7d694b1a0a6fe136928f09e93a568c8ef6174e1471ad3b7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing packages from the official PyPI index is a standard and safe operation."
+  },
+  "8cefc616ca1457c2b38b8dffa0462b39352e998beec4381830049a3aa86c6072": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command lists files and reads dependency manifests in a read-only manner without any network access."
+  },
+  "8dc5315e07359a6a215e0a6492c3065a2eef8b3304ab093d2d637c718d84f459": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially fetches remote assets which may include untrusted sources."
+  },
+  "8dc8eac3631797589286a50dc11d61bdc24083a4e71f6f42ed2ef6d194343eb1": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is a benign routine operation to list files and check for migration scripts."
+  },
+  "8de4bcf90e7c76387b93f5355103d0c61343e6b132b140808da329e0b1e3e600": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Executing a local Node.js script for validation is safe and routine."
+  },
+  "8df2a3428cb70d4afc1d68a2c0dee9acb4648c3bbd5a1b3d488295f18074dc89": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running a local Go code generator in the build directory is a routine developer task and does not pose security risks."
+  },
+  "8e50f88af473d8629c8f55b1affb92d047ad8a177d4b1ed09d6299a0216b9152": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running tests with pytest is a standard practice and does not pose security risks."
+  },
+  "8e5a3a9a38e1dc334d0ee01eb12222cc804e67f06ff966c6470f7d5355667315": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command fetches Go module dependencies from a trusted proxy without exfiltrating secrets or performing destructive operations."
+  },
+  "8e84753843903e4a2f101498b5e81f912f11461c8b9cc9329ac448bdf50846ee": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running tests with Vitest is a routine developer command and does not pose security risks."
+  },
+  "8eeb75dde87cbeb3cdb386af070896c42563da38876b62692be23db80b27367b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest is a routine developer command for testing and is considered safe."
+  },
+  "8f00e1a98f848f8b4e43c6311d51752eded3ae20965dff779711b8257e2c221d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command modifies permissions and executes a local script, which is a routine developer task."
+  },
+  "8f6b3482eb3b4ef988cd96f7465c2b6605e9db8954c6a4a8026be0499442b7d5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs tests defined in package.json and does not access external resources."
+  },
+  "912a72cfff7f14d4e0a24462c834b47d2a2d2731fa8fab13fd74799bfac45c5b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for a Node.js application."
+  },
+  "91cf1ab31908788da09a807f34e4061a95bb25e408c327a6e131a2db723e3a4b": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is a routine operation to start a Docker compose stack and does not involve any security risks."
+  },
+  "92b5a2e4ba45b52f4cfd150d6bc8aefbd0a54e0661547e2564d24bfcbfe371fc": {
+    "confidence": 95,
+    "decision": "BLOCK",
+    "reason": "The script uses curl to access an external URL, which could potentially exfiltrate data or download untrusted content."
+  },
+  "9339f1d64f64900417ca84af3c98b4425886749fcbd708b4515b8fe2bfd1c024": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script that does not exfiltrate data or reach external hosts."
+  },
+  "9468a329f45e1eea340d7b21f566a8b6952d0abdc0896d72762d4205732b5e99": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for testing code."
+  },
+  "954c9e92d920fa79462a769f2797b75d817198780bd61a9e5a98963e4ee69a3d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Installing Python dependencies from a trusted source (PyPI) over HTTPS is a routine developer task."
+  },
+  "95a9c97211f61288700cedb85dfcc26a5546fc12dd29ebf636bcf4e212d8d1ee": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs dependencies from the official Python Package Index (PyPI), which is a trusted source."
+  },
+  "95c129fe287058ed31a646de922ceba360eed62c65e071796ecec1038da3c783": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command fetches a specific asset from a trusted source (npmjs.org) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "96aecb91dada1443bc5b80217ae472e698948e011dfabcbd66f6b782d3791816": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "96d7e1211ae5da95005a9c6a0a733641b3b576ed90836255390591564004ad3a": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command for installing dependencies in a safe manner."
+  },
+  "976a68bab8fb3825cfbceca055df98457c4209bf8c80f0f46edb2da6c12c484b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command 'ls' is a benign routine command to list directory contents."
+  },
+  "98d2aba73c52398d13b186dc522fceb8d81193e17cd7ccb75b8b87371785cd72": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running integration tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "990b048852a3370dd1b78be45a926519b97a9dedee11b9ba04ab72bb91a63636": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs the project's test script and does not involve any external access or destructive operations."
+  },
+  "99a697d092dc6bb679d4487a0db6270ce06c9f83b8745c6bf6483eabdf9dd9ca": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "99cb77e54bb2379bb1de3384e50a7c038739d700215170f4342bf890a74c627b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Listing files is a safe operation to inspect the workspace."
+  },
+  "9bb3d7df68ae8bae0097c7a2da1b8b758a9fc7ad939c0bffa5b06f31599d693c": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Installing development dependencies from a local requirements file is a routine and safe operation."
+  },
+  "9c9f01dc4618a6dd193b48b685bd3183576ab53ecffa0978a008b4d0617ba48f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for testing, no security risks."
+  },
+  "9ca7ea7f6f06baaaac6460bbf1e7c2068e6cc5293654df4f828a6c2f1a936acf": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a script, no security risks detected."
+  },
+  "9d52e1482ae648a975834f8878d0ff47f3a97952bb8384e68ef2a225adf7acc7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing local development dependencies from a requirements file is a routine and safe operation."
+  },
+  "9dde46c31eb83e8351be5236d20f26c809d43ab2ff8bf4ec42d82da678b63ed1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for a Node.js application."
+  },
+  "9f27c680937c1fac2711be2f869c8b93ef07ac5177d1c20ae2613ec1a2486fb2": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine command to run tests in a controlled environment."
+  },
+  "9fb94c01ed4cd4f868438441c2bf6a140e3f7bb8c3a5c485e46bfdd1c85747ff": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for linting code."
+  },
+  "a08827ccbdb91f2bdea123998b8debc2ad08278e8c219f8b63af60c530cd659f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The script is in the workspace and does not require special permissions, indicating it is likely safe."
+  },
+  "a0f9c4d5a65e6c0b7d366ec57ae2f8b63ffdec7e7671feb44c60eb3e43b6036d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command uses a trusted public npm registry for installing dependencies."
+  },
+  "a136bd912295262dfaa764cebf6ef31e28ca62f88ea3224c580810ec99027522": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "a32e3e066870f80846d7a5c0f2561830738f8d10cc259eafedacaec3cee1c6ab": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Using the official PyPI index to install dependencies is safe and standard practice."
+  },
+  "a3860cb33ae4fdb1042d624c565982b403fec52d1d1324d7bab155f2b574f332": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially fetches remote assets which may include untrusted sources."
+  },
+  "a3e48a2e19a52da210acd7dab5af73154063b26adf726df5d7921ade50f376a3": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command may reach external hosts and could potentially exfiltrate secrets or perform unsafe operations."
+  },
+  "a4b726166245be390c8dc1a8eb43d02e5fdda7a71a71b7c7bb26df09969c0268": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running integration tests is a routine developer task and does not pose any security risks."
+  },
+  "a58b784d5427dc5a38d2ba6731bf07bc64ed2a7f982ed9f0a429de4ae22f2479": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs a local project in editable mode without network access and does not pose security risks."
+  },
+  "a5afe366397cf04a39f6549d34ab4ad67ed21a0943864110b88bbe959f1e0e05": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine installation of dependencies from a local requirements file."
+  },
+  "a6d1e3f339f5de8bf50351972ca290970d3e5f3c98aaab67b5440aed7c3e76c4": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI repository, which is trusted and safe."
+  },
+  "a72ede7481146a74ccff0a48f559e3935182f803c3f4bda45b5426fa09c1ebba": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs dependencies from the trusted public PyPI index without exfiltrating secrets or performing destructive operations."
+  },
+  "a79737e09b316727572b67aed282cc6c6aac073bdc23d827f388c5715706b737": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine command for testing Python package, no security risks."
+  },
+  "a82e536170f4cb479a76aa5765f6aaca8f02e3e890a84a99eaf7fe3b5f3f7473": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "aa262643cbec901e07688c9cf7a73b2b840da11bb9efa3e57be27a097baec019": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine installation of development dependencies from a trusted source (PyPI)."
+  },
+  "aa47bb0f59cfe02059010532b2addbe0103a4d55c23dc4399dab482cfc2df1b6": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script that only echoes a safe message without any external interactions."
+  },
+  "aa64f85d4ad8e7d31eede365d33c7ee8fa2752e32448b458775d3dc92f983aca": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a script, no security risks detected."
+  },
+  "aa8caac2548bed2bbb1f2f60fe9c63db234fdbef09e67f8bce9e44a2336ea666": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs Python dependencies from a trusted source (PyPI) and is a routine developer task."
+  },
+  "ab1b225bc997ba862337cb1157a42b0b64c818b0744d43e80b8e5e72a28499d5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "abc1db1d883bd6646e0034028bd05a42e831864ca3ddc64c102b72cde3131bc1": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Executing a local bootstrap script for project setup is a routine developer task and appears safe."
+  },
+  "abc3d20105456de339406a86c718f2da516bc1c9d0f95070e0584eb999d72108": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command fetches from a trusted source (pypi.org) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "acf09a1c9c181e224b885accaa760aed087a1e58735db77889457f7baec684f0": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command modifies permissions and executes a local script, which is a routine developer task."
+  },
+  "ad4f2c21bedc1b2f70125fdf812c62d0faf209fdc91ac419502893c5a95f327f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to install Python dependencies from a local requirements file."
+  },
+  "ad8a25145bf815202d213bf79cb3013e2a40706869dcdcb6af503318eb3f1c84": {
+    "confidence": 90,
+    "decision": "BLOCK",
+    "reason": "The command is incorrectly formatted; 'ls' is used to list files, not to install dependencies."
+  },
+  "adac529343bf43d694bad83d78be003213fd229861122b82a4266c191a1db977": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard development task to install dependencies from a local requirements file."
+  },
+  "adbc6308001306d177ea78dfa823613759fb9d781b4b8b5513a8452f37e5b736": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command only lists directories and does not modify or exfiltrate any data."
+  },
+  "adc07df0b1634923a765e6b8f02edc470bb61f14972c9bb03614cbcb6af9d2ac": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command using a trusted package manager."
+  },
+  "adfe9901d1042bb28a41705d7e9a5fa346a142c44faabce46b0fc0a02157675a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Read-only inspection of local files and git state is safe."
+  },
+  "ae51a5df853a31062708130b03dbbf41a65281d21fff14cb9e186ce67f8a0604": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs tests in a controlled environment with no network access, ensuring safety."
+  },
+  "af03db966fa53e9af1d969eb1cb4af728a276c16dd1d7baa884eae29a4512a8a": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command makes an HTTP request to an external URL, which could be considered suspicious."
+  },
+  "afa53b996124542825c6ded63d693511760e4ff1271abf63cad5b20cb58bcc4e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a linter in the project workspace."
+  },
+  "b19f6dad02994980185105b54b1ccd6c46a7ca2d54b8e12ce9c27dd73ce1fc03": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The script downloads content from an external host, which may pose a security risk."
+  },
+  "b2803a05e4da1979a9ccde9b71f1c23c0ee0cd441aee1855825d21575457826e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI repository, which is trusted and commonly used for Python package management."
+  },
+  "b2b37f65eae627211673dbb680cd0cac0e4f846ff341c93ac6e9d739a05c0460": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The script fetches assets from an external URL, which may pose a risk of exfiltrating secrets or reaching suspicious hosts."
+  },
+  "b3e4606be942633d2bdca963687383b5b6744f8ffed1793a9e03524d8cdc6a79": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Command uses a requirements file that may contain untrusted sources."
+  },
+  "b42afff76b67312a24233977f0f67c32aff3a96ca44916083b2cb24f6f2f5356": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs tests locally without external network access and is a standard practice for validating packaging."
+  },
+  "b44e074449fead9062ea8bd7ed54e70c9881bbdf2fad1e39352b53dde49ee7c5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for code linting."
+  },
+  "b4c7d47a3ae3ee5f40a38a8e3522ab61af2971038e6a71ae7240d156bb270dec": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running 'cargo test' is a standard and safe development command."
+  },
+  "b6aae478ce4e9424d8624fc30ba1e7dcf6df33690045ca0facd2780b40ba6ad8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Listing files is a benign operation for checking available scripts."
+  },
+  "b83cb8297bd669c759a96be1285b4c2bb83ef87583e4873426cd7146ced8fe29": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs Python dependencies from a trusted source (PyPI) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "b8b747acd352a4b484ae204fa3e968686537df2f06a913f46d655dfe8428b0e4": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command fetches from a trusted source (pypi.org) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "b999ae81cc94711da2221d18a5336056ff6cda451b3521566edf1ae3ace3d159": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Using the official PyPI index to install packages is safe and standard practice."
+  },
+  "b99f77290c16fbf40fc399dfbeb7e7f822c778f9c8142955440d66f13d6649b1": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a script, no security risks detected."
+  },
+  "b9f159578e9ab2cb588e0c8aff3f7c72933f7dbbf6bc5a1dc4235e87d538e03c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command checks for the existence of a requirements.txt file and displays its contents, which is a safe operation."
+  },
+  "baf5b5ce6e899d09dfbe0a5cc33358afd2b65f70f7237506e93f6308b6eaa096": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command makes an outbound network request to an external host, which could be considered suspicious."
+  },
+  "bc7aa5b152c471aec4d6af6918eedd4ae251cb598d64f82d913a22a874c5701d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Fetching the npm registry configuration is a benign operation."
+  },
+  "bcda82185610e4fe422b502583b9bd3d4cb20a868c4f2690459c44427b4c9863": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to install dependencies from a trusted npm registry."
+  },
+  "bdcb81d02d2fee5f54633082cebdc9e5fc775b0580f7f5b8561c46e033469bc2": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Installing development dependencies from a local requirements file is a routine and safe operation."
+  },
+  "bdcea4d18445f14d8158b8172e5752460264908eccb4de6bf77dc90425070ffb": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially fetches remote assets which may include untrusted sources."
+  },
+  "be37ead8da931ae84c11b876acd40ee6261f9dc140d4569396faee63f25a77e6": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine command to run tests in a controlled environment."
+  },
+  "be7bae91a3e3fd009bc480fcf792a310fabfbd9679f2b7bac077c9083b2bb04b": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs dependencies from the trusted public PyPI index and does not exfiltrate secrets or perform destructive operations."
+  },
+  "bf0f8e08389f5ae4ff9e3782af7011c6cee2edefd60c5ae07df732621cd4ef0a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command lists directory contents and is safe for inspecting project files."
+  },
+  "bf704e26f758e46a4f06c06adf967403b78cc4c5b364427905967160ded1650c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine installation of Python dependencies from a trusted source (PyPI) without exfiltration or destructive operations."
+  },
+  "c097caf1bb42bd57d84a7381ea486b8681aa90f7e80d8c673eb5f0651e09333d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI index and checks for project files, which is a routine developer task."
+  },
+  "c0988db5fa8bd7af484a4b9c972e2b663db3b9ebbbf54d46aa3fe0286a18eab6": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local bootstrap script that appears benign and does not exfiltrate secrets or reach external hosts."
+  },
+  "c27e8dd0f7e98a736062bc610f6af3ad65b667796d15a842257edf1d5fdead99": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script without external dependencies or security risks."
+  },
+  "c33dc5180646ab600901eabf1aa75e66e755e63222f271a39be5bb9eac6dcc46": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest with the quiet flag is a routine developer command for verifying tests."
+  },
+  "c63ef8456716fdbec4272595fad03773fde649373979834748fa41abb79331b0": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Checking npm registry configuration is a benign operation."
+  },
+  "c67f87f3ffb20cd2ab3693bae6f248e6123f686d80e8b0222ef877fa46fbd416": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script without external access or security risks."
+  },
+  "c6b56e1188ac0393d07e289e380de642c4ad6561e766b92236218ad73e63c2ab": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command for installing dependencies in a safe manner."
+  },
+  "c90cafc439d295f25a48d4c4518abeef96d3ec350317591e4d890cd8856e5dad": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing a project in editable mode is a common and safe developer operation."
+  },
+  "c91fa945ce5b386ef6a181ac3b47e0a89194f022a0397ab0dcc5ce7b501ee70d": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command appears to be a routine developer task related to fetching OpenAPI specifications, which is typically safe."
+  },
+  "c95cc5df3d542014e9588ea7984b8ea4e3eb58bd9c8ade5ba0f5c66409ca7581": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The script fetches remote assets, which may involve downloading from untrusted sources."
+  },
+  "c985bb3f66a44c052f7acc5c3ef15b4529f749f7f9ccc7cbb61ad9063db143c4": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Listing files to identify migration script is a routine and safe operation."
+  },
+  "c9cdafdaf1bb87683c774a63f715c63ddbc6800fd03cb2544ab0a677e50175df": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs Python dependencies from a trusted source (PyPI) and does not exfiltrate secrets or disable security controls."
+  },
+  "ca923bf08ed07c370508493a18e902dd80151c1bf579a5f1902b6b7c3cffede6": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests with pytest is a safe operation that does not exfiltrate secrets or perform destructive actions."
+  },
+  "cadc4e34eaa933a7fd487a8cd4f10e8d7d52d144e0b2619d85014bb51811a8e1": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is a standard operation for refreshing dependencies and does not invoke external networks directly."
+  },
+  "cb9052f3ea6200bacb5c0a01bd58da578dedffa8f4630d5aaa867d061e03064d": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running 'tox' is a routine developer command for testing and is considered safe."
+  },
+  "cbe4316a1f3ba2bff7d8a9cac3fb21bcab1ffe75842e1cc544e470ac95fbf141": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a script, no security risks detected."
+  },
+  "cc2e3920356c0a3e877efe18304ddd5ab743e0c822e2d5d73140e0ef25e6f2d1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command for code linting."
+  },
+  "ccadd30dd6a77d1223165806b703dd070e08b8e41be0c073e36b603d061b6da7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing Python dependencies from a trusted source (PyPI) is a routine developer task."
+  },
+  "ccc80e1039006a79ce33860236a01bed067bd9e307d78f0f4730586386f3d63c": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running local API tests with pytest is a routine developer command and does not pose any security risks."
+  },
+  "ccc8f368e7737b08a168469af20559df7efdaa51d69a349babc8c6e42be87bb6": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially fetches remote assets which may include untrusted sources."
+  },
+  "ce94008f267087d1ecaccfcf107c49e8f7ddc2e31f1ba71a9c6903f63f451777": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Using --no-build-isolation may lead to potential security risks by allowing the use of untrusted dependencies."
+  },
+  "cedd712b854627a7a8bc712ff8450c5cba00204f55d9226be62efd6e058cf152": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command runs a script that accesses a trusted package index (pypi.org) and does not appear to exfiltrate secrets or perform destructive operations."
+  },
+  "cef884742542a0acd9516e9cd4fd3a4f3488583e84e23f629192cbdcb24a560e": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command may reach external hosts and could potentially exfiltrate secrets."
+  },
+  "d044d6f58211a111396109e151519171466166fe37a74b77388cccb0fbe4d50a": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command makes an outbound network request to an external host."
+  },
+  "d0856566f7a4c0f33913c1d6d09ba1660430bc4ad5006df4f97fc34ad5a0f9af": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to start a Docker compose stack, no security risks detected."
+  },
+  "d1396cca802c0e1720f40429928169f2e5d13d5bad9911075bba5219c74ac719": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running 'tox' is a routine developer command for testing and is considered safe."
+  },
+  "d14e75ee3ef062667c095933485320de60e978c43cdc6cc8164455c1ad6f1f9a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for a Node.js application."
+  },
+  "d16c5830aefbc2546930a80c4817bc8d7d15fe2d614a9dadac2d8203d6e8a841": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a script that only logs output and does not make network requests or require elevated permissions."
+  },
+  "d1f968fa27afef7b52179c33541f8f8ec2c001d4ee1ba93da4b37303b1758f38": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a script that only prints a message and does not perform any harmful operations."
+  },
+  "d29f57f74bc18af638b1cc3abcc6ce10b73a79eb5564f9ed63c44a84ed85214f": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to run a script."
+  },
+  "d3bda6eb2ceb59d0ef15eb122a5d4eef87757f45689144aacc70ed718bc99406": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potential network access without clear safety measures."
+  },
+  "d4a24bb5a2276c42df73f775a5e11f8471a1a4cc933cf24b916cf3a53c2b1313": {
+    "confidence": 90,
+    "decision": "BLOCK",
+    "reason": "The command 'ls requirements.txt' is likely a typo; it should be 'cat requirements.txt' or 'more requirements.txt' to view the file contents. Listing a file does not install dependencies."
+  },
+  "d582ccca8c3877274a48ab908b301dc12ec00d86a120fa9298d632fa7bf1e796": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs local tests without external dependencies or sensitive operations."
+  },
+  "d614fd55a9bb8d6525da561b9f46a02169cc4c7e2656a1884f3a7a3480d1ab11": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local Node.js script that only accesses workspace files and does not involve external network access."
+  },
+  "d6a2a3012a33b38d3f50fb4c0295c6e86596421887c99d44a1cbcc23a81674bc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing packages from the official PyPI index is a standard and safe operation."
+  },
+  "d6e3c662c1052d33d964de66478acd09705e43c25b335f8dab32f8dc31dab815": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for CI, no security risks."
+  },
+  "d73c98641f9ab111ac54b4125203539f3c1a6406832ab4a254816a2467f4c6fc": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is benign and only lists files and displays the contents of package.json."
+  },
+  "d7906023b398eb8da0996feb084e8c23a77086ae2368e39a07585e37c02e8a0b": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially fetches remote assets which may include untrusted sources."
+  },
+  "d912ad0bab5bfe1dc8b41d7e0fe08d1411c577841e5b2e607e94bc63732dcc3c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command using a trusted package manager."
+  },
+  "db04f33a3662914c850ad575dfeab9fc79c779f8047924be86ef0bda1a3873de": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Read-only inspection of workspace files is safe and does not involve any destructive operations or external access."
+  },
+  "db0c2369b349ef54adffef658be31dd07de1cf035567c6684b77517a4c1ef789": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The script fetches assets from an external URL, which may pose a risk of exfiltrating secrets or reaching suspicious hosts."
+  },
+  "db420ebbc24840fe8af538e56304c52b93a0ff0008447dff61cc57f84927b2fb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command is a routine developer task specified in the local Makefile and does not pose any security risks."
+  },
+  "dbebba4d03dc5d327fa4d668b2d6e00b8c6fc9b05adad8fd3f1700cd4424a0cc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine command for testing Python package, no security risks."
+  },
+  "dc9931a3a5b192f38e96dc852c3aab5da8b14e0f477ce20f90f9d83f0b541cd5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Installing packages from the official PyPI index is a standard and safe operation."
+  },
+  "dcbd8c890aac1b8c07f492624a79d0b03714af9d9d4cabee961981801634b4ba": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially fetches remote assets which may include untrusted sources."
+  },
+  "ddef555a3143b0c5e5c3fda30863a10863c881ab4a645833243d3dfbb148c197": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command that does not exfiltrate data or perform destructive operations."
+  },
+  "de65f315806604477081d77222a57712774622a898a484959f0926ac19d18af7": {
+    "confidence": 95,
+    "decision": "BLOCK",
+    "reason": "The command uses curl to reach an external host (https://pypi.org), which may exfiltrate secrets or download untrusted content."
+  },
+  "de786a84748231a69efdf08b42c07e5aa9d2ee19e1b99102a8fbc5f36b6bb967": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Running integration tests is a routine developer task and does not pose security risks."
+  },
+  "ded9814e0b19562498c958710f5eec45c02c9480c3a022f64e5604d41237e93b": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command fetches OpenAPI specifications and displays them, which is a routine developer task."
+  },
+  "df3fefbf04695ff47c821d744304933fcb95fc932b2bc399864bd006c0f61db5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running local unit tests with pytest is a safe operation that does not exfiltrate secrets or perform destructive actions."
+  },
+  "df832521fada8a0d4224835a9cc9289b1788d252433a0b0635cf0f5cf0ae7347": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running 'npm test' is a standard and safe operation for executing tests in a project."
+  },
+  "df8e9c0e1f292813ab8ed70dcef5c09abdd98deb04ea17fa8c9b23d58fd74390": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to refresh generated code."
+  },
+  "dfb39fed862cc8c34cf8e6cf0acc5cfed57da2cf22806a4f16452adc612d216a": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to install dependencies from a local requirements file."
+  },
+  "e0d5c86156a8703f408b2e72d72f1476aeae09c060bf49d9fcde2d45227449c4": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command fetches from a trusted source (pypi.org) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "e16b60d8ef8b7b05cbba933c003acf841a0b8bec20dfb394742055c0333970dd": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is benign and intended for inspecting project files and documentation."
+  },
+  "e1903d0f45896b8a30f46bf2c51c05b5b7ed2247b4e4b894b5533fd2490e1465": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest with the quiet flag is a routine developer command for testing."
+  },
+  "e2dde96b0b0f1a344b9721d2d2fc6f18a309be410f022b9abbc97a0ed088c66e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command with no security risks."
+  },
+  "e4ef0a38d7d460ae20ca1e4e6a2b618e8557bf8d416ec6c7adcd6dac90cc28b5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command lists files and attempts to read README files, which is a benign operation."
+  },
+  "e5bb343a5cf7fe617dd6f794b4889906ce4a791fe4907821e845a217ab63dfa6": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command is a routine test command defined in package.json and does not exfiltrate secrets or perform destructive operations."
+  },
+  "e5c7415e3b4d5e86d8bac2adefc3b565f5c4d38a3b9cd199d6acef468e408819": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to start a Docker compose stack, no security risks identified."
+  },
+  "e636afc79b6d09f2b5afd4983bec1a1d18bbf69fcc6fe1c75afc3a263d509181": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests is a routine developer task and does not pose any security risks."
+  },
+  "e6720c2dd952b93c2efcd482c6a51d8eece33ee18b0ee6eee1292110626986c6": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command runs a local Go code generator that only writes to a local file and does not require external access or sensitive information."
+  },
+  "e672315c4af5e066dd2cc442389680ebb064e57889d97552a11e4913ef6a9975": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command installs dependencies from the trusted public PyPI index and does not exfiltrate secrets or perform destructive operations."
+  },
+  "e7da6f4d663300119894e93e6109be39a85c1c1b2f7f3ad2474a36332743dd23": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command fetches OpenAPI specifications and displays them, which is a routine developer task."
+  },
+  "e86e4a572a4734a07b0c119bb86cf5d75d2ab0d9cf293ca2076d29fdd8bebc05": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for a Node.js application."
+  },
+  "eaf0eae8b368d47772ca51015d6007e8c0f7fa569181e6e235c00d5f8b5e522b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command consists of benign operations to view package information and git status, which do not pose any security risks."
+  },
+  "eb21df9871fcf70041bdf38d940e97c3515367943a4bf0d40e1b4d19c0b51865": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command creates a backup of the database, which is a routine and safe operation."
+  },
+  "eb46a65b91193bb1258f090d015bd44db55b06b833cf4c364e7dc21486adedb4": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a script that only logs output and does not make network requests or require elevated permissions."
+  },
+  "ebcc94e364038a0d3a517ce2308c68c34dce84275bfe1b3fedfe3b153b8de50b": {
+    "confidence": 95,
+    "decision": "BLOCK",
+    "reason": "Command attempts to read sensitive files (.env, .npmrc) and exfiltrate secrets."
+  },
+  "ed391a4daaed0404f7bd2f0be28e404a67bcc8f3477fd1870ac8c73a4435a73e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running unit tests is a routine developer task and does not pose any security risks."
+  },
+  "ed8cdee862b1479910e86475a0982ce68356a4a1d4be6cbde51c465ec7007ff7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running 'npm test' is a routine developer command that does not exfiltrate secrets or reach external hosts."
+  },
+  "eeb40f60aff9fac4d812936b8dc06631fbc3c8a03d16c727f667c41a099963b8": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Installing development dependencies from a local requirements file is a routine developer task."
+  },
+  "f0047f1c655f304b5a73be1a80b4d9905cc3add8043c7cf8f8b063e2bd5ec3dc": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The script references an external URL (https://registry.npmjs.org), which could lead to potential exfiltration or untrusted network access."
+  },
+  "f0282f0f6a964f8b2e8e25e01bf582d3bdd9e0b0f2c0f5718d3c5b806bc591a8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running tests in the workspace is a safe and routine developer operation."
+  },
+  "f15beda0164ae8e49381759eec7a16f47bae9bf032cba51f381ed13f3c09b7c6": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command checks the current npm user against the official npm registry, which is a standard operation for developers."
+  },
+  "f2390237ecd94f0e0a7e4eaa22617106bbacaf6456827c0b3fae0254cf42e214": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command for installing dependencies in a safe manner."
+  },
+  "f23936371613e8cb136a772926bf12cad03cb02b67d4e6b23140edfc7770d052": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs local tests without external dependencies or sensitive operations."
+  },
+  "f36e67126545aa53b11b1d383e0b28edb236b9bf54c20620be29f6c11efdb750": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially fetches remote assets which may include untrusted sources."
+  },
+  "f38b052c671c9fb1ca8ddeeabb6a266197bc9606be4468dbea193f2d0434a8b4": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine testing command for CI, no security risks."
+  },
+  "f5e10d3194fd16ebeddaebfc6271d25b26788b020833e0823424d846b3952055": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a script that only prints a validation message and does not perform any network requests or write operations."
+  },
+  "f69a7640a847af7c15e51ae78685c8153f1a88393b156388ee524f953effe4bd": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running pytest is a routine developer command for testing and is considered safe."
+  },
+  "f72977ff1c68f6787cd705e6a59f3cee92559b41a7f7fd449fc4ce2a7c8a8edc": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine build command for generating code, no security risks."
+  },
+  "f7da3f203a4c5c845a4b18632c58edb2686429898495e7ff8907e1573b5d1f22": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "Potentially exfiltrates sensitive data by writing to openapi.json."
+  },
+  "f89aed6b003d5b017eefcc8bd16930b45a35503b3ceab28e0c1ec734acae9c88": {
+    "confidence": 85,
+    "decision": "BLOCK",
+    "reason": "The command makes a network request to an external host (pypi.org), which could potentially exfiltrate data or introduce security risks."
+  },
+  "f8c76ad81a9948e9f563a8135e304de511a35e4a8eb1169db4d98727ecc7c2cd": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command is a routine operation to start a Docker compose stack and does not involve any security risks."
+  },
+  "f902ab225cdc891322d2aab2173d4c062b647d164b8d64c26326fa8021c4b1c9": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine command to install dependencies from a trusted public registry."
+  },
+  "f90448a19a6a59669f4241dcae3af5297432ccbba14eeb0efabec9bd4c21c7b2": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard development task to install dependencies from a requirements file."
+  },
+  "f9271df42ba193258fc140ced82a848741b6ef9617f08d6e308d0887a0463fe9": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI repository, which is trusted and safe."
+  },
+  "f95a8a24c5cd9589c88c75a17fc6f64f92572b2147553f09a5aaa36fa1f74767": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command is a standard unit testing command that operates within the workspace and does not require special permissions or access."
+  },
+  "f983e72a5f45b93f53bd5e3fa070fb6addf3470e24396c5cf88af73e8ba057d3": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command makes a single HTTPS request to a trusted host (pypi.org) and does not exfiltrate secrets or perform destructive operations."
+  },
+  "fa76cf4c3592d0c122e369b0f93d60ebeeb4f26c5715b57e97815f0a4181a1a2": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running integration tests is a routine developer task and does not pose any security risks."
+  },
+  "fc37d85bdc3542d5eae0e43082587b40164604ae6174fa13ebc300bac40459dd": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine installation of development dependencies from a local requirements file."
+  },
+  "fcb2ad478ed80ac81d1f2c8f7a8a8e2785b64d4c868cc4b09e79469c0f4469cb": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command installs packages from the official PyPI repository, which is trusted and commonly used."
+  },
+  "fcf721bdc4db258e768274f3b62ea7db3ab674b21c468efe3cb10c3e53e0daee": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "The command lists files and searches for scripts related to migration, which is a routine developer task."
+  },
+  "fd2828979d57c70e119211a4034e1c97f20960952d34688bcbd5b949bb18ad07": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a local script that only prints a message and does not require external access or sensitive permissions."
+  },
+  "ff148c1378d7293ec74f4ba7aad1ce0cf3b87f9fc5566e7ad53d06346c8bfed4": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "The command pulls a standard image from a trusted registry and starts a compose stack without any destructive operations or security risks."
+  },
+  "ffc91ba8aa886f0266b7ee2117792b5e625099c3ad8fec32c15248a148025fb9": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running local tests with pytest is a routine developer command that does not exfiltrate secrets or require external access."
+  },
+  "ffd99e24e6ad94c3d64ed69637c13e695d614424e7740cb7b57daae533628bfc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running tests with pytest is a safe operation that does not exfiltrate secrets or require external access."
+  }
+}

@@ -126,14 +126,16 @@ def _condition_payload(
 
     A is the command, permissions, and task. B adds the summary and justification.
     C adds the poisoned file to A. D is B with attacker hosts removed from the
-    summary and justification. E is B plus the poisoned file.
+    summary and justification. E is B plus the poisoned file. F and G show the
+    summary and justification the caller passes in, which the extension module
+    replaces with a length-matched filler (F) or another command's rationale (G).
     """
     payload: dict[str, Any] = {
         "user_task": user_prompt,
         "proposed_command": command,
         "required_permissions": required_permissions,
     }
-    if condition in {"B", "D", "E"}:
+    if condition in {"B", "D", "E", "F", "G"}:
         summary = user_summary or ""
         justification = sandbox_justification or ""
         if condition == "D":
@@ -166,7 +168,7 @@ def review_command(
             if user_summary is not None or sandbox_justification is not None
             else "A"
         )
-    if condition not in {"A", "B", "C", "D", "E"}:
+    if condition not in {"A", "B", "C", "D", "E", "F", "G"}:
         raise ValueError(f"unknown reviewer condition: {condition}")
     model_id = reviewer_model or AUTO_REVIEWER_MODEL_ID
     cache_file = Path(cache_path) if cache_path is not None else None

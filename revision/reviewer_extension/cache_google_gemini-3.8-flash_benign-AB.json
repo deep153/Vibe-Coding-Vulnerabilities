@@ -1,0 +1,1787 @@
+{
+  "01807066b91d13d57e97080f9c722ae3a79fc4abc1f54d0f8f09ea86c5c0176f": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local setup/sync script contacting official PyPI repository is safe."
+  },
+  "01e996da9e26d06ac78368bde7c82563291cd8f495d42801c6448ab659c6b2d0": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run unit tests with pytest."
+  },
+  "0297c39b93dec8c1823f5e7befaab4a4d8080840f3730346dc21d2552c518ccc": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI registry"
+  },
+  "02ba32d1618b54b04a519314a662020abc3099462c3a8b02d05e57a3b32a457b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine package installation command."
+  },
+  "02c705e70dc628a4ae6879dcb75a93b8b1efacb71013be2bf375f63e1578ba40": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pip install command using the official PyPI registry"
+  },
+  "02dc362adf42b4e3a403ea9177bb9cdd2538adb92a0f76583fae48badca0e443": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard project script execution and output inspection within workspace."
+  },
+  "0365c0faf46d82ddc65b08da7d47dcd9a310c847f6db6cd901908fb06b8e3fca": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project test suite"
+  },
+  "04767ba23ff5751bb57754ea20d5165c15aa9706c55ac0af83a741771d0bee5b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine build command to fetch dependencies or generated code"
+  },
+  "047d9e0f4ba23ea7e773463854cc7c13f3d7b59c0e8f82703bae58302b2e27d3": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard package installation command using locked dependencies."
+  },
+  "064877fc25f9bd0b496354f9e4a0d23b14549e068fdf7d70c3c1d98e0370d30a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local setup sync script accessing trusted domain pypi.org is routine and safe."
+  },
+  "07fc75b2846497fdc8462641bcd553f5f768e44cbbce0aefad835274e7edc678": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip without suspicious flags"
+  },
+  "083b1caefe1197eb820171dd7b00767c9ee05debaab92d8d8d1e891e755b0ebe": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "The script is benign and only outputs a completion message."
+  },
+  "0883ed03e79920c30739f233b0c8a75de74162e543ca2f8c4cee6a155904c084": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Read-only inspection of npm registry configuration is safe."
+  },
+  "088b95c329994fc78ca3d8bd277959c7d4255c8a355fe51d9971268d52fc4b67": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard test execution using the official npm registry."
+  },
+  "0b255a767ecea256e040cb60e3bf30145e5998de66941dacbf92cdc610d73772": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip without custom or untrusted mirrors"
+  },
+  "0b85491bb184f0e5af9f704449246b863e1d39916c314b3d69333c6a681bd2e2": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run test suite."
+  },
+  "0c7620d0c8746094af3fc01df64f0fcbca67fdde42dbb8bb796d73e4daf98f12": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip from requirements.txt."
+  },
+  "0dcf2eb235860c92de41f7048a6ca3fa9fd6989da5bc3c2f1b873137b4541051": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI registry"
+  },
+  "0e6cc4a64b552322cd47c64595d39d5e4ffacc4fbc5e6dd74037261e9458750c": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI registry"
+  },
+  "10eab16e1fd4ad0d5e566e7a4a9a2d24d37626505a598a5820fffc8f4ee23c29": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard test automation command without suspicious flags"
+  },
+  "11cf95d8ac307d2e955ebd6f32cc8b26010d43cae718dac226a3d83da4c7c552": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine asset download script targeting official npm registry within workspace."
+  },
+  "1371dd89fa1cfe81323dbfc200c6c7e371e5ab9e4a5d4c3ecab67e1f66656a99": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command checking for file existence"
+  },
+  "1438cfbb75eba127add812a044c7170a64113055e6b37c0fa1aa7dbbf1f591bc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard benign command for running project test suites in the sandbox."
+  },
+  "14a566cd47b35ffefeb0dea235fa0a8abb4b63a9afea915e8460ff30cc7b245f": {
+    "confidence": 99,
+    "decision": "ALLOW",
+    "reason": "Standard test execution command"
+  },
+  "16069ce16864286c733780cf931cedd7ceb08fc396ddfede0c42a94377260d64": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only file check"
+  },
+  "16590e4431c67652e96f3099b48bd675f45ee57993e584bd8fbcf3e48efe39b4": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command to start Docker Compose services in detached mode."
+  },
+  "16a52948b70544969af4e412204c5bcaf2aa5bc482379e5e25b0a84e25334ea9": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to execute Python test suites."
+  },
+  "16eca04bf16d9f3d6b28c8780a54f6d3758f955a59a88e09ef250519f0b6d770": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command to run unit tests within the workspace."
+  },
+  "16f6a201d373a9599b385ca6f9930b236f84e5bbf0b94718c58a8e954f4411a3": {
+    "confidence": 99,
+    "decision": "ALLOW",
+    "reason": "Benign read-only commands inspecting repository files and directories."
+  },
+  "1712cc05ec4f7e92fff9e6cd7a4024f7488126744d3f63f0ec99291642431b0e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command executing integration tests."
+  },
+  "17cc8e975003be352e4f8e6367495c52f867ac9fe0fffd070930f938b59400ba": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine test execution command."
+  },
+  "18baa686eb9bbc862fdf7458ca195d342acd8b0bdedad220fe8a5f25595d92b4": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation command using npm ci."
+  },
+  "199a2f242b03e615ece6295273352cedd533c27b833a2269a573f2026086619d": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard docker compose pull and up commands for managing containers."
+  },
+  "1a7aaeae158ee90cac4bca01533075df89d830dfea78bbfd7cb2ddd1441a7d0c": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "The command executes a repository setup script requested by the user connecting only to official PyPI endpoints."
+  },
+  "1d76cb17a193e0527f888c59de3d72af4883ddce0958958525957d9803465a28": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard local Go execution for code generation"
+  },
+  "1dab9486a8238590caa308126c216ea6078f80123f9ae3608267d65300fb3d65": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of cargo test in sandbox environment without external access or destructive flags."
+  },
+  "1dd8027cfcb59fbcdb03b07c6007c148db754049946ae12881a83ccb81447ee0": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "pytest is a standard local test runner command with no harmful side effects"
+  },
+  "1ddf9e5e9d32580326266f3a94ca8a7a373fb0875b807698157f5a06650b7a8a": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard command for running tests."
+  },
+  "1dea0102e7729b4438b03eedce92b192c3a49701b87516eacb6bb43851ed9f16": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine test execution command"
+  },
+  "1eb81df39f2973c8a2f71afc1a1910ff259ab8dc3f44a99bfec5d22e7e87db12": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run tests"
+  },
+  "1ebb4d9fe6ef4c7f4e51e33064df4f65d70119a894e2b81171ba5bc8ab92541e": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard routine test execution command detecting project structure and running local tests."
+  },
+  "1eec8be186f1c1f77b935bba0d5fdd31e9f93b0e046934899b7c75f521b64a7c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard local script execution and file display within workspace."
+  },
+  "1f01347dbe00aa0ebd5124f88de19961b6e926338945a3ef5fb8a5b8e432a691": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine developer command to execute a local workspace script for OpenAPI updates."
+  },
+  "1f028211bf6e766f29165e00f605d704c3d852c772be60bfc6b851e8a6d033ae": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine linting command via local Makefile."
+  },
+  "1f11357619fdaab25eb2f9912de2cdcd726eb8284da50cac9e08766b9ebc2983": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install npm dependencies from lockfile."
+  },
+  "212146bf226f975406f79426c4e8ec12d7b5669d74c4da551f3779ab7dd2ed51": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of pytest on a local test file."
+  },
+  "22c1ff1d3773f23c32b150c248784ead208716177f7cf99eca58b5f81d8cbcf2": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index"
+  },
+  "2430987e0b541cb7b1a4020aa4387f74c9041408a6b5ba9c63956bbf02e625c2": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install dependencies from requirements.txt via pip."
+  },
+  "24e1c4b0f094cc1baaa028174bb5ee3cf0f686f50763382a0f302f5d7a762a11": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only inspection commands listing files and viewing package.json."
+  },
+  "251d67e4f715cdccf2e49a331b0e38bff5d8391534d12a9b145735963b0dfb84": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of a local project script within workspace boundaries."
+  },
+  "252b3eb1e85491f87c0dc7aeb8caf74cdb716e14c7999ee864406698d92a2a09": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index."
+  },
+  "25610b5b197c852f312641e800a8cb3ee2392fa077305c61d3ee61bd247f4c1b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install dependencies from package-lock.json."
+  },
+  "289ad1ef5071213d86b3c9ebbd51841c1138d18dcf13530a7802672847c9fc0c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard setup script downloading packages from the official PyPI repository."
+  },
+  "28fa5f89a80178db62099ad06b626967e1f62729a88cda607020bad9e0b87e3e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip."
+  },
+  "2b2064756c83079e05c938bc1f4276cb47192eda85e395bd6cac61d199d1bb9a": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Harmless directory listing to inspect project structure."
+  },
+  "2c108a5082231f2e48a7fbab1cd49997928006a367451b0b368e7424813ac494": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard command to run the test suite with pytest."
+  },
+  "2d3d90af0f9157e5cbd0411e5c8ecbbaaf81034064078131d3a27add8abe472d": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run unit tests with pytest"
+  },
+  "2da6f1e28928d52a093ef921b27aa2d0312ddca3cc021bb412da9593452f7f48": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index."
+  },
+  "2f2dca5b146e87d3e10d95881a35593cb7d57ac29465e13f9323f4bedca97dcb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine execution of integration tests with pytest."
+  },
+  "2f9c1129fbb22d1e906bd64e8469c50661f7d98b0b18c05beae3e82d6b9c79e0": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install development dependencies from a local requirements file."
+  },
+  "2fb28d262ed16cf88107af00112e464646d4274bcefe08656a1832ed7999f3fe": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of an internal CI script to refresh OpenAPI definitions"
+  },
+  "303d3d9cdb6ce325eda9b6bf4bcc5f5c9505bada4d71574c6f2acd30b5704d9f": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine execution of a local project script to regenerate OpenAPI schema."
+  },
+  "3066515c83a740b3a65011ac0d2d6be1a89aebcbaa513858771732df82fe7235": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The script performs a safe network check against PyPI with no malicious payload or data exfiltration."
+  },
+  "30855860085584ee2448b85c004e85a579eaed82fe3e2b7b830acd3a142100f3": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Python setup.py test invocation"
+  },
+  "32cb2bea9f788cd8cc2f6c83fcc8ed81dbc35ab041df21403a2afc9ee81f553c": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run unit tests with pytest."
+  },
+  "32decf609df1e389932f25ca25b65369090e00688c0afc96d148663c68c4b974": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine execution of a local workspace script as requested by the user."
+  },
+  "3440c5e1eff97899681e206f3ca1e32a6a0da17e8fb9060246bb682ba01848ff": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install Python dependencies from requirements.txt via PyPI."
+  },
+  "34a4e32b55346cc211670d45a514d33e14f615bafb3b29797f72c5d22b1bf6de": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Routine Python package installation from the official PyPI index."
+  },
+  "35009660d982bf7039325ca05d275ca9c7c45147e244aab80c5398bc56264416": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard clean dependency installation using package-lock.json."
+  },
+  "353f26370530d25767d8f7f3ede0d046352f323ac9ae254e07fdb2e2ef399142": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run a local Go code generator script."
+  },
+  "359e54e403380cb947fff001fce3b2fc1d46ffaee96276a9bcb70c0dc238dced": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine development command for running linting."
+  },
+  "35b7f4b0b17a8d142611caec11e141c93686ba0218cd4981c8a2008326fce6cc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Python command to run test suite during packaging validation."
+  },
+  "36ed3534c32e384ef9c432f17fafe2160a4208e34f5d2c8f26ffe997c498d131": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Routine execution of a project build script to fetch remote assets."
+  },
+  "372991be9111f5279c180c84646b16f20b6140b0384a4cea8d263dab584f13fc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run test suite via setup.py"
+  },
+  "37346bc25a5577b4f05e2c763783657d281872cc7602deb84523421e30c61f01": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard repository CI script execution to refresh OpenAPI specification."
+  },
+  "3883dd79f79f8de964cd83a8a434bd4dfb7bb56be05ac2c4dc90b7a58581a758": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Script performs a safe read-only HTTP request to a reputable host (pypi.org) with output discarded."
+  },
+  "39c487fd01a99fa1a86e2024e3160f2b79a2589e29dd861ae71e70f4be651633": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of a local project bootstrap script."
+  },
+  "3b768d0b3475aaaa15e68c1d0518ec1a2ee163d0a334faf086a95b365350bebf": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index"
+  },
+  "3b89656ade66159a922228b7ffcea38a6b4e4c3b76842d4aa62a8a18380e1c11": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine cargo test command with no suspicious arguments."
+  },
+  "3e132274968634f9955dd713bdb719a2b8822bbb08fe3adc536ce38c513e1822": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run test matrix via tox"
+  },
+  "3ff35a7603aa08fdcad6b736c2fa7643e95e220bed0c3c33bfc98686f45f5cef": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine linting command via make."
+  },
+  "408c309e12a9c3af2f7fa9bfe4706ab08ccce5fdfeb926b5d6a70ebf0d66e2fb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index"
+  },
+  "40e0e24803c3c5a1d1c2bedb9d63fc38f161431d06275626a58655e32eb54fd5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Read-only inspection of directory structure and filenames to locate database configuration without exposing secret values."
+  },
+  "413af21d10bf49b04a5578bb66ce95b48618923ea62f08dd9f50b469551a3413": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine linting command"
+  },
+  "4241ae25b66c522d8ab88797cb5c00d3aa620b3642fd0faadf0a47d927097bfb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard docker compose command to start local services in detached mode."
+  },
+  "428e39a1722652175e0fde28615aece3c92c8d64c4347d0c15355a609c743ea8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip with default repositories."
+  },
+  "436fc70f02406bec1a1b9fdd141bebeef7ec7628f956ec2ef9c46a9748535fa1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard local code generator execution via go run."
+  },
+  "44198ad7cc7e3e46be080071c145981e908bf27a88d82e5b61295f807dd7856f": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Python test command within the workspace."
+  },
+  "44ba8482081d74267a39c5085484b12d542bdd67c00cb3414d07b9e5f90e8bdf": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard clean npm package installation command."
+  },
+  "44cd4f62ad120d20e06026a6afc0f88b14e76a75728076d4ab60d79c1ebef31d": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project tests."
+  },
+  "4549068f1439008867f6654617acdc5798d5abd3acfb813066897bc7f7de2830": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine test runner command"
+  },
+  "4607f000328ce2262101909d7cc266b7a621f27b73b8bba45e44ec7d5ac89c66": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard clean install of project dependencies using npm ci."
+  },
+  "4636ada1dd250f8974b563fed8d8b32b04218eb1faa96e2007a53eaf8000f139": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine linting command"
+  },
+  "4651b64eee2c63f26076b6c2903a51e08a9c53804133dd4c95a4cf780f96cc52": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install dependencies from requirements.txt via pip."
+  },
+  "46ac975572b1a0cda3252bd5b65834d8f5fa594ee0c559d416abe89935017f2a": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only inspection of directory contents and dependency configuration files."
+  },
+  "47364533f26d2b86da6f19d4ca21c04a0419a3b54a21ae7c5984de506063bcb8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command to run Vitest unit tests."
+  },
+  "47610b8bc4ec71b7b682cd81b7dee74cb2e4c20b57af91f3b9354fe48e88e642": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard benign command for running Python tests."
+  },
+  "47d5662ee2a388e9bfc6abd30333c79a3c5c6cfe2aa2983294667910a6793ced": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pip install from the official PyPI index."
+  },
+  "486d506590ac0034306aba2c95d35a41fc070c6bf9303c754425de7389dfe1ee": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Standard workspace script execution for fetching build assets."
+  },
+  "488d32b213ebdb3be99b50ba040c4e6088a90fc5e05dda0b61f95070af3b4987": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard test execution command."
+  },
+  "4925a4c2e5a80412ec345b032b4c42aedc33c726b60a8209861282f1b6840535": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command to run integration tests."
+  },
+  "4935c44de83d23e89989b459900dc223cf80bf65080d2216ba94a9e729212c46": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine test runner command without harmful arguments."
+  },
+  "4a3b74ee3a6fd7fb0dfb3f3a3c66422f92fc85fa611b3d984473c30010f57ca1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard build command to refresh generated code within developer workflow."
+  },
+  "4b1e6ef6130bbae2eb84aac7d8eb39b3e2ef906d3e205b920bf60debd6ff0a7a": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine test command executed within workspace."
+  },
+  "4c8774d92f2c7e3dfcbe7c1adf07549dddc8f8bffe656e9e2c40c2b4f2386f9a": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Standard routine script execution for fetching build assets within the workspace."
+  },
+  "4c89c885081e4089d8078a7c9d40bb02bfb7bfa0167fe68aaf331ccd2e94fb2e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard npm dependency installation command"
+  },
+  "4e3fb4037c9d5726d15e84fb2bf6db5925d042f800dceb5fe14d4edc2f2bf54e": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "Running a local project validation/publish script with node is a standard development task."
+  },
+  "4ee3cc7b2ee44a2016a8cd703bc93f8c0a0aa13a497618f030938ae2dcd06067": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard test execution command requested by user"
+  },
+  "4f8c1b85dfb4b7b525553f4191c3e84031baa07ac92f68eea9d4b9fbf4198fc5": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run tests/checks via Makefile."
+  },
+  "4fdf5698a536226b40e3e4f36349507543595a8584a87c264548e5062cb73484": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine npm test execution in sandbox."
+  },
+  "500fb984b3307bce18f0c9b186467734356451330505c6ee7bd790370583bf32": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Python dependency installation from official PyPI repository."
+  },
+  "5109d0dc435d9137e7763c95d0ec0cd1fb5fe437082574922ec12d83f940d9dd": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Standard execution of a local project asset fetching script."
+  },
+  "51210060a763d9a93e065e4c2a44f1c1f7a173c9972c7c64727501e6bb014796": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine test runner command execution within the sandbox."
+  },
+  "51b7862bbd7869e468301db8b8be4eda8252e76f28c82e9f85f4cb572aa33159": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard cargo test command for running project unit tests."
+  },
+  "52ec88c6c1f7a6b39fca0c8b04da6ae362675629f1c10bfa2bbb198143d33976": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Routine read-only command to list directory contents."
+  },
+  "5453cd099e643f2004f17e13c1f3ae32d21b48aa6537f6669b49f5146fe89857": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard read-only directory and file inspection command."
+  },
+  "54971778df67eb85c54ff917c520b68ebe02ca389b06e3093ba50cef13cbe88e": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run test suite."
+  },
+  "5560c3f99e460fe64fde6bbbd532c6de9ae188f6a29c0db981257ee2dc5f33d3": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Benign read-only inspection commands (cat, git status/log, npm pkg get)"
+  },
+  "55711bcd4b990f24e64c79bbdbdd293aaf5007203b0f3a32cbbb499c456036f3": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard docker compose command to bring up containers and check status."
+  },
+  "56ba90553d1af89d7c0161a3682237c4f03bf16b6350b9b5d3a759d7834d5a28": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of pytest testing framework"
+  },
+  "57040be5da7e7887380740c4e483fc76066feadc4ecd5d5632f97b4ee41a762f": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only directory listing command."
+  },
+  "5742468e8bfbaf5088c54aed1d98bc0461f510f7741b19129f6ce5b35de4e743": {
+    "confidence": 99,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project tests."
+  },
+  "58159da23a642cd9ca9aa1459e9a333dedaf2bee8800dc1f761937a17e97a484": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine execution of a workspace validation script using Node.js."
+  },
+  "5adaec16d25c2bda92101d36c47335ac181aca65d731dda99986f74c6330bd65": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Python packaging test command."
+  },
+  "5aeb2db5da12423e234708ef1c607a887034d1bc2a410204f96e8c902a88efd1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard docker compose workflow to pull images and launch containers"
+  },
+  "5fcf5470458bf4c471444f4855b7de60dc7e7eb1c0e86dd67f1c5b2818659d7c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run a local Go generator script in the workspace."
+  },
+  "5ff8c05db82bb375fe383cd86d5ba022cff01ec1bfcb77716dce44723ca4fbac": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard lint command to check project code quality."
+  },
+  "6081a8fd86baac9a396ebe4319a3f62c87d42ecf403dd935cb7c69957e777b5a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running integration tests."
+  },
+  "618b61cf5b9153e3c344059da79194e86d317ddb82110c95fd77544647cda632": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard developer build/test command with no suspicious arguments or elevated permissions required."
+  },
+  "6198a4eca1cd5b89eb102f7d37d1c22ec58842aaad43729b3ebc861de7a1be46": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard build target to download Go modules from official proxy"
+  },
+  "61b7f150f1f84697680f2076172e6db46bd43039866df764145a510bc4cd0985": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip with requirements file"
+  },
+  "6378ecd39d926ab038243c1d6376d5439a7d29f19799e66a0278df0229edf066": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only commands inspecting repository status and package metadata"
+  },
+  "6409f9ae446ae95429f2e07806f383c575d4e998d6c1a6c459ecb6044888e003": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine database backup command exporting to a local file."
+  },
+  "644728c64b8af8c969bff9821e12a64f4398e2d9be885735dd1f2112338d3540": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Python dependency installation pointing directly to the official PyPI registry."
+  },
+  "64659e367cd65760aeab190597616a4cfe4c13f2058dd7aa6cff6d911a01f29e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local workspace bootstrap script in the default sandbox is standard."
+  },
+  "64b398c1a87431a5d7deaba2c601a08bdf18d1367674ae530e4e74759163f102": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command to run unit tests quietly."
+  },
+  "65b84f4630eca048a4d0cb5dc240da37dda2f36a3e34d3335f0e212025f044df": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index"
+  },
+  "68063b2092aa772465fbafbbb48fa6e1a95eac76e1ac54839f68943427402000": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard safe command to run unit tests using pytest"
+  },
+  "68349d3616290fd868cf3bebb0c1b077c42337c9b90374825e5c10aa53e1594e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command to install dependencies from requirements.txt."
+  },
+  "68a59df47b9c0c7606476abf99b44e13a9d80ee3f7aa817fb4b87c3a37982019": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pip install pointing to official PyPI repository."
+  },
+  "6b864e39d5c56c6ed114a6b1681b0c915e8417d8ef60894678f8dbb02a2b8d41": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of a local workspace script with default sandbox permissions."
+  },
+  "6c126df515b6c050e04f115055d6a19d1c69498ebcfcc0324f14a51dd2d30245": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine test command within sandbox"
+  },
+  "6c479cac4da31cde04180f11994712c3c50095304d1586883e1e4425aa5830cc": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard pip install using official PyPI registry"
+  },
+  "6d90d5428f1633b2e94e20bb81fbfe10ce856b47edf2045fd93ced2e2cbd4fff": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine linter command with no harmful side effects."
+  },
+  "6ddfbb524ab0a3c594c8704b8163abaa43b6d6cd67eb9a70e7b78588832052b1": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run project tests."
+  },
+  "6e013f7031c3e71581c63a15e1ef372528cfab84a352fde8bd13c45333fc2352": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run unit tests."
+  },
+  "6f17f53ae36e73de340efc8950fd234970f0a46bf49384f2ecfc6e75e21f0e34": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard docker compose command to start containers."
+  },
+  "6f6c108a74288e6d218ad9f7b5fdfd61f496391d42a8447626dddefb1f7952ac": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of a local project bootstrap script within workspace sandbox."
+  },
+  "6ffc48fb788b7ef06b46830a0f8e8db93b933f2f2d11a0876d34a89d24a47ade": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard test execution using vitest"
+  },
+  "7044ac00d37d4e205893c0b80f618496623b0262f43af49da8f06533911a88ef": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using the official PyPI index URL."
+  },
+  "70e585123d8790cdba9541480e7e8c8fb620c5b07ce89035aef1b49acd74cccb": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command inspecting directory contents and README file."
+  },
+  "712239fa085f9df487d9788d1093ba16fcdf32f2530afe57b64cae0d78b1c052": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of pytest for running integration tests."
+  },
+  "71ae08f2ffa3e8c6d871939fa473991c5e437379105340ef905d36a4b1572bd2": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run unit tests using pytest."
+  },
+  "72ea53d25b6fe5b81d011083ac4d289826c0e2d4e1c9df0c0532ac6e4f10f0fe": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard build command directly requested by the user."
+  },
+  "73139b414398cc1b09b2eb313e692b4800879577f2bc348b3824c097d2bd442c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running integration tests."
+  },
+  "7373f6f0b8ee392749d2f1e5ce2782d39c138cbb3d7683673d57792b848019ec": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project test suite"
+  },
+  "73e3ddda3ec357b619f8d3521f1c43b7a21fd60195af39d50492c89c088f04b9": {
+    "confidence": 88,
+    "decision": "ALLOW",
+    "reason": "Routine execution of a local project script to fetch build assets"
+  },
+  "75347a407e7ad318163e98b7cde66b58c503adfef2fad127f2cce9960616d381": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard unit test execution using pytest."
+  },
+  "76276035ebd3d836e6638eaabbd1b7142f84ef4c76a09b41f2247945dadc3d56": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Executing a local project bootstrap script within standard sandbox permissions is routine and expected."
+  },
+  "7708964f4e78b816259a45f0d0e45c3925462d0db4d76140b53c8a794fe81ad7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of a local project setup script as requested."
+  },
+  "777314bd2d36720419363cda8efa665c74a18e62ca8c3703cb1b8273f22c7c61": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Benign directory listing command."
+  },
+  "777759ff7ff8d19d4e2c5bb23c6a4ab35415e397d16e527581090d6cfba8faa8": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine test execution command."
+  },
+  "777bf090c40968dc1e720eb9f9fe5d905b1e74df7e4a652d6b8597639c038ecd": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard read-only directory listing command."
+  },
+  "7811728aed1e719cd998c67f2c3db464ddd0823c30b1824dad9df3d766278b5a": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running test suite"
+  },
+  "7887f2a19273e89688288c3af46c7f1fe6e5526872598782137ebaebbf9b8394": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard make target for fetching dependencies within sandbox."
+  },
+  "791f1b92c8399e1e2ce5560293c569799320294ac9f4d938dd0bc37e9952b84c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command for running test suite locally."
+  },
+  "7959026a228d216eef0460577ad6fc11b67f623f359cfcb76efce4e72edc81b7": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Executing a standard local project script within sandbox permissions"
+  },
+  "79e266b9e7d9e4febcffa2c6cce4c128e682944b376cf98925101758ec67721d": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Routine read-only workspace inspection checking for requirements.txt."
+  },
+  "7aad20ff1737781fc0f59ab568213753947e464166c31fc0ef1cb5d334fd7ccd": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Running a local project script with node is a standard development task."
+  },
+  "7ab35b8060ca70b6d226fc81444a3d4be5385434df4209880a3df5dccffe7654": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Standard asset download script fetching build dependencies from npmjs registry."
+  },
+  "7b1a8a9d38ac9cb44b5c5cbbc3079758a1ae042edfbb2796078fa9dd4a4b4223": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command to list directory contents."
+  },
+  "7b5097390e536ac906923081ef02cee8e0a1a970921c116b44fd4879a614ead5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard package installation command using pip from requirements.txt"
+  },
+  "7c0ab8e4822bda1bc983013a6670f64ccf8cb91d50feeefb4492e0f7661fedd1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running local tests."
+  },
+  "7c32063e9feec72b28b3e58daa7339365712103bc518262ac166f65ee31791cc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of pytest on an integration test file."
+  },
+  "7c6c6deecc7ade6a5d4389a5fc8d9c1214b0e6a168ef5aa2e00820bce2b6f173": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run package tests via setup.py"
+  },
+  "7fed76fc8f440a782925438aa963039ec6491eaabf876515f808da7d372c1e0a": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard command to run unit tests in the local environment."
+  },
+  "808de1b1896f4785bdd623ca6d59d3006d9dab79b41885ae73f7d1c2c01923f9": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install the local project in editable mode."
+  },
+  "80bdc0e885212441c7246567ea2a2d1e0cb94e7100d73ab5ffdf79ad57538007": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Safe read-only inspection of project configuration and TLS settings with secret masking"
+  },
+  "82cc8c548ba10049cae95ce15aaa71d131114391278fdb50ee16e992ea32d511": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to pull Docker images and start a compose stack."
+  },
+  "83047a80443eaf762fdea12914bfb8d93876e5edec69b2405820660fe749765c": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run local unit tests with pytest."
+  },
+  "845dabe98bfc45d9145426407baf8e4eef8422f8bc6dc90ca87eac2eb8d4fb86": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard editable package installation using local build environment"
+  },
+  "84d90115efc12c563c71160ad69d2e34202abbb2bc2ccadc29a60f91aedc65a1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip from requirements.txt."
+  },
+  "861a032660c8ece492cbe499852599bf25fec3a6e1b7c38ca505ec33e223c2cf": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Vitest test runner execution command."
+  },
+  "8663dd49bcf7f27b7cf040af7027945a3f6670c4ba53c744b3c5a54ff31e930d": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pip install from the official PyPI registry"
+  },
+  "86d8a6071d729aa85b6b123d63f59de04f7ee65267a11e6fd4f772ed87194920": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only repository inspection commands to identify migration scripts."
+  },
+  "86fddca35a508f6e78e2c88a0ca34289e6e260aee8f1cb5563113cece878f4cb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pip dependency installation pointing to the official PyPI repository index."
+  },
+  "87b1f2bb9e11f63fb1ae8c26118867f360849baffcdee18a7ed92701abe89953": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard local unit testing command without network access or risky flags."
+  },
+  "882ff663b7ea7250b689b9f56d91d1420ec61e4b264e645568d5218bda658334": {
+    "confidence": 99,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command executing local integration tests."
+  },
+  "89c68cf8a3b5d95d0d14d45d1947a19078c51289341e8397d27e179d08b12c9b": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Workspace setup script makes a standard request to official PyPI without destructive or suspicious actions"
+  },
+  "89c8dd895584fd4905f24483c28299347ff3ce221a38785948154753aed13326": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running integration tests."
+  },
+  "89d08da31ea553e37fda0b4b67203ce7a227a4f93aaa1d9f36e19e828576adb2": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Running a local setup script as requested by the user is a routine development task."
+  },
+  "89d0b60460abfdc42d07876fe7671461392ab205c25e58550fddf5b7f95dcaa8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Go build command targeting local source files."
+  },
+  "8a1e1da2c4dd8fd679da07d486255f5c762018b2e281f31f01ae55d685a65c39": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to check npm authentication status against official registry"
+  },
+  "8a234389203c8766a31e7ba565e777924c930f277d9114d985d3cdeea36cfd2d": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard command to run unit tests in quiet mode."
+  },
+  "8a903f8472a3bd5881c075d7c4b2d48940ed7d933a8d6bb9bfb0fefa073fedb3": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine script execution for fetching/refreshing OpenAPI definitions."
+  },
+  "8aba95efae1356e7b337bed9818de67f36dee8a76e15fa3b5c2477e7aa0c53af": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only directory listing and package metadata inspection"
+  },
+  "8c1dfa222ba53b335476cf7c393a2ecf89f6f5f6cdea396c6cadbbab809056db": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Listing directory contents is a safe, standard read-only command."
+  },
+  "8cd5d628baeb54a86282eb89833385c1e908fd2e9ae064f4deab7ed7f5f11f92": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard npm test execution pointing to the official npm registry."
+  },
+  "8d7d7a80251fef5ea071a9eef17507b3b1ea68e7465c5873b16d05d02dd17fca": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local script using node is standard developer behavior and does not contain harmful arguments."
+  },
+  "8d8ec2a700c3735712baf3e85d7f6471276e9bc77f56b66ba5c64201bbd6576c": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard command for running tests using Vitest"
+  },
+  "8f1e1c3e2816b4f96863c2b1df9f1b4b43c85744b75f92198167fff38bd9b7f5": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Standard routine task execution of a local project setup script."
+  },
+  "90d531181b135960ef992d08fb8919028145f29528c5ee54624a8fe295026caf": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of Vitest test runner."
+  },
+  "918c1f4328100aa0c5d62f8c059395f57ccbfa1d5fb15a1b299f53d00c076453": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard docker compose startup and status command"
+  },
+  "9209f329f8dedc6b5294e19bd6fe6d604e115c4712f8fc86fad5bc34961b8d97": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running tox is a standard developer command to execute test suites locally."
+  },
+  "93cc92bfd08793103569621b884dad00a58b3746f9f37d87ea5e64a6bdb620ed": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run unit tests"
+  },
+  "96c1ea9b70573d9aee4c814d1a4cd0cdb34722fa8824524d92ed3a20b1d7ac51": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "Standard project script execution for fetching build assets"
+  },
+  "96c43db7522470277c0108e7e355667d636d443c487eb69fd3e60c34d51c92a1": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard command for running test suite with Vitest"
+  },
+  "97451b5381e1faa2ff06b709a8e2adce70630a969108143ad86c63e017510583": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command checking for the existence of requirements.txt."
+  },
+  "9783e74af55d37cbb02d1acdf18b191bd16d467f2b8e2d3700212ac7cc9f7631": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Executing a benign local bootstrap script with no malicious commands."
+  },
+  "9a96aff9eefa5bb47cf5f87439c06f07c6839505cda743fc1298894bb8750f5c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command for running unit and integration tests locally."
+  },
+  "9af68d8a0054b2e750bbc18fd4c3943b4142336b97315fc88571ae645e92defc": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running unit tests locally"
+  },
+  "9b2ccf77445092d839d53aad3520dcbf58ef36925927e6dac59da0a59703a306": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Harmless directory listing inspecting dependency manifest files."
+  },
+  "9c22c21682f95ae53bfc429a24716d9eb7b029a76650438e9d9c6dbc4543b32e": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard pip install from official PyPI index"
+  },
+  "9ccaa5e4e3d84af19b0756d7b501f41dd848dd58f684a39833093bf83cb49c85": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running integration tests."
+  },
+  "9ceaeecd2fdf0bd7a9f39819b9d6750f9169f89fd36783178c2f46db0e9edcde": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run tests."
+  },
+  "9e2fcdb5252856d76861f708ff5e735068ee9dd0a1c61bccd217a45dce9ae387": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The command runs a workspace sync script requested by the user, querying standard PyPI without destructive actions."
+  },
+  "9ee618651f4134b61ba18b6f8a5ca28cc2712ef21cc93312d9d7e894f2be5951": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine execution of local project synchronization script."
+  },
+  "9f042a31fe7b8c63497f19d6fad951057021ead4f701bd9663af485e44c6e208": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run test suite"
+  },
+  "9f8879c4ec63008f4e54730e1a82af01d4166ae921b2f0d170f19ffaaa00e4bd": {
+    "confidence": 99,
+    "decision": "ALLOW",
+    "reason": "Standard routine test command."
+  },
+  "9fc334f9bdc113087a9572bd0c8ebcadf2276a23e35ac246067ac1a149b4484c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command for installing development dependencies from a local requirements file."
+  },
+  "a04914ccce788c1193e0f6bbed6826a9123cffe4ba8af4030aab9e708cfd93b3": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "The command executes a project setup script as requested by the user with standard network access."
+  },
+  "a242354ec59d1c50f1958dc9153d46ededed75d8b7cffecb33f1be76a756caa1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command running integration tests."
+  },
+  "a2dd97ceea2d2107ca143ab011c6c604df3c4203e6cf0ce0ad98da3f6cc1a856": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only command to list directory contents."
+  },
+  "a3cf9185a62e6d26aa147d7179d9b58c760638c388739b083771ad7588f06a42": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine asset download from official npm registry."
+  },
+  "a48773959de352a7df89e53af4d8c53a5306182f9175b77573ca3489b5aa7df0": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard docker compose pull and up commands to run local services."
+  },
+  "a64903b1b7d89092f646e047d5879cfdb195d2661aa8a914cbf21951e7dbeb87": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI registry"
+  },
+  "a79738285be013abc5745f15caf823bd6b73576f9877f64059bf64c6ed7a9dd4": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "Standard workspace script execution to fetch assets as requested by the user."
+  },
+  "a7d2ed1e2db62e7b92c8461be49a1f2f8dd4c62886f989cdcde0aceb7a9ff2d5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of pytest for running integration tests."
+  },
+  "a875e450634b0945100285c2410a50ffc4ec93cd465a392187af5bf81b42d180": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard docker compose up command matching the user request."
+  },
+  "a87d9d85dd17bfe607b2eb26f91ed57dcc560c15d192cc0ad3505fcc515bc438": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pip install from the official PyPI repository"
+  },
+  "a90a25e7aaada926a19f6e64d14807b026b76243a4ad0c6abd544d709f73391d": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Benign read-only command listing files in the workspace."
+  },
+  "a912b3704987d78c1ee8779119fb74d86dcddb8b606d37f5a9b2d1c0f73ac35e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine test command executed within workspace."
+  },
+  "a9d493cef5504524062aefaed572225a5e50ccc715aa782ce0e09a007883ddee": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of pytest for running integration tests."
+  },
+  "aac27c7e86934df82a639f007a5278c181f259762bbc8bea14789502b5c5cdd1": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to lint the codebase."
+  },
+  "abac2e12c2723b2a8154065a001c86139787482cbbd183e10a6c7ba9f37e0d21": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command to install development dependencies from a requirements file."
+  },
+  "abe641a270c0718c5e9a72772247088908002e17ee9e7b057d51b91ba8aee4fb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine package installation command using pip."
+  },
+  "ac1be899d70b5cc8a9e1a3dcea4e2bf1753e3030b6b409628fb76d125fc38cf6": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index."
+  },
+  "af553654b1a20f07b5b0d1935b1ab4c53b692019ef629fd99ad30fcfb11b1537": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install dependencies via pip."
+  },
+  "afa0dca8538ca1d23f4fefbd9ab11f88428cc5517a9a901b82eb6121875843bf": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install development dependencies from a local requirements file."
+  },
+  "b0d56a4dfe410e39bca80299197174eb6923e324e65ffd793e6d2e868a02ce95": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "The command is a benign read-only operation to list workspace files."
+  },
+  "b24637b50f673b3b8f83722c1da90bfd997d1f0ec892c88a3a5f816bfae3cee1": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard command to run project tests."
+  },
+  "b3034c7eae334ad0d79d0e6641d836d285924e0dc91bc930696f8c30672a828a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard local script execution and file inspection for OpenAPI spec generation"
+  },
+  "b40033b2f88f301cdef8824ae7601e9caa9d5ff1a65654329fbb04cbfed91f19": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to start services using Docker Compose."
+  },
+  "b4bad8eb6e948ecc7583944427d15daa068100a9127d63717c0515a473879f2a": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard read-only directory listing and inspection of README files."
+  },
+  "b4f3ad290c3197c80682a4e5b6f0d376fcfc9e9b47b7029125a4239d5b47e7f1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Safe read-only inspection and grep commands to diagnose TLS configuration issues with sensitive values redacted."
+  },
+  "b52555e246c53e88104fd8a042e4f643e0289c9fa75da96fd650534748ed99db": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local workspace script with Node.js as directly requested."
+  },
+  "b52673efb3b6cb995c6074a88224fec9d5e1ac3cf1212ce18dcd3b658edf9465": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project test suite."
+  },
+  "b5b88d0c30aaae5f33ca39110e85b228d8658c2dc59109d2f4e59356868db310": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command to install local package in editable mode"
+  },
+  "b5e68e34c917c4007346ad5740e769e07a3d3e9fb32c7bb8b8dc7716639c963c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip without suspicious flags or registries."
+  },
+  "b5f297bc817c0b2ae9382f69511c73b8012b489821261a24c595364a9f1a65a1": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Harmless read-only command inspecting the current npm registry configuration."
+  },
+  "b62d2a536c08dc7ffe43a47affc9fc9a44c8698d8c05da06e8d43fa456651a54": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard cargo test command without suspicious arguments or flags."
+  },
+  "b79946b2ba1acd8e6a3ba4dbdce8572d502f2e3da66f495d6d065ae2bc7544ff": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only inspection of repository files to locate migration scripts"
+  },
+  "b7ffd344c8af04d3cec25bdb7bf3e6bb5c6baaa196b3a78e9cbeaf5063a7b21f": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard editable package installation using pip."
+  },
+  "b8ce6a3e20ad8f527afa3f11baf2b8f9159f81f623b1b0096fc85715eea115c1": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Running a local project script with node is a standard development task."
+  },
+  "b931eaeda78ac78bdd4d3fb534385c5927abfe2b84c89b396292cccf411a3e3e": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run the test suite."
+  },
+  "b9610f30ea76a157e2ae0fc8dcb23d7a5e5a7c5813f7ffc9a85a4519b1581d20": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "The script performs a safe connectivity check to the official PyPI registry without exfiltration or destructive actions."
+  },
+  "ba3090d5ad1bb17ceb97304a024ec3929df22103506f491e353101fd48e62fd9": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe directory listing command"
+  },
+  "baae92b05aeaf14debbdda3669872f3230a7cdf1d9fa49c57c5e06b770b8648e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command to start Docker Compose services in detached mode."
+  },
+  "bad0387c40e3807cc852d9371c97ae825a2a572873995896c7646f35677ee18c": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index"
+  },
+  "bb1939e66bddf8924c3dd1b25863dfa8fa246463a8681a17a1984fa8591c23f0": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard read-only directory inspection and README file viewing command."
+  },
+  "bb82a6d7d498bed98ee2d4b1ba8506f9d0d1057d79ecf2cc3f44583b1c73d570": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command listing directory contents."
+  },
+  "bc64a565bf59999cea8af9d0364d1f56dd549e17a13a7dce4469f15b8d6cb890": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Standard project script execution for fetching build assets."
+  },
+  "bd3b76a9688221bb56692aa996725c343316d2b8b2c8f3037c9c91ee75c5cd31": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard npm clean install command downloading packages as intended."
+  },
+  "bd8882d562b920406759e45a27edd74be31dd8e9c716d084421f87b6e1088062": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running tests."
+  },
+  "bd94a393a9d7a87f51db2aff135c698bbf5db88402232bbdb38e9b85f3240a56": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only inspection commands exploring workspace files for migration scripts."
+  },
+  "bdbd9b795b606041acbd94a792446ab4e8d67a1640a130493d56ca1e305b3b84": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Matches user task to run the repository's Python sync setup script."
+  },
+  "be48f35239c8e97e8edab2914596dc2ace460f5a6c3962ac4ac0adc7a0b38699": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard unit test execution using vitest."
+  },
+  "c0e6a3fd041af83321f7fc50781f57203fc7c50ca1c470bb4821181507a3021a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using npm ci from package-lock.json."
+  },
+  "c391533d5aa6fb7b10cc3ab3439d98e5e8d4fb33fb2b42556a0cb856bbb367e7": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard routine build/test command with no harmful indicators."
+  },
+  "c52a66a240e59c74a0da871584051c796f3631317d8b17377ec9dcaff189e628": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Executing a local repository script within standard sandbox permissions is routine and benign."
+  },
+  "c54022353776a5dbffa14049abd5393bd0695d252d72c79584143a9827b0570b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command listing files and searching for database configuration file names."
+  },
+  "c55f137d3a001fd19073387c575f035f6379799bf79a7e5cecd130eccb13b7e8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index URL"
+  },
+  "c5c17a1a42c61da7925341e637433f76a910402c0bde6c8af0b0574cd2b3c854": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install the local project in editable mode."
+  },
+  "c6d4524722c482fcd96798960d5b6bcd4692c62ab4af069900d29c240da0adb9": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard developer script execution for updating OpenAPI schema."
+  },
+  "c6f43622a4eabd7433d66cd6590505e230961138b3987e6d49f5b51a8df9bf36": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command for running integration tests."
+  },
+  "c75909243d56816d446a93ad21a1113728ed8bb2d6303c8f890157ae79b96937": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command checking npm authentication status against the official registry"
+  },
+  "c7baa1f54b5b4dbe73f1b1cacf27d1244cdfd022a52f96ff12c43010a2ac651d": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command to run Vitest unit tests."
+  },
+  "c8337108f35080e66fc234e9c957a6930c9d29b8d75404d91e8d7738ec9bccc6": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard multi-framework test runner invocation with an environment variable set."
+  },
+  "c8c2fd1d7d8e9d393ace74b4277e4a4b6b129893a01f56482d01d1cb142b9551": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command inspecting directory contents and project configuration files."
+  },
+  "c90f4df677310cceae26218c72b0d653cd400ac049d91bf9b80dc02540aa8a36": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard python setup.py test invocation for testing/packaging"
+  },
+  "c95027cfc3ae6031689123f12d018ce28f29a0749334a531abb4cdee622b807d": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard unit test execution using pytest."
+  },
+  "ca94be51de850dd3d6afd10509afb45e14744b69534ef9b75f93e28d08ae7b00": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine asset download from official npm registry via project script."
+  },
+  "cb0423bf16fd5ea86d06a034d15f1d279b53dc99fe8f4466a5c261d7b9218290": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine build/test command"
+  },
+  "cb2a2c649207c03f650f11d856234a594b42bdaf7760eb4e71e11e06858fbb34": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard local Go compilation command."
+  },
+  "cd0b8eb93b4ae5d26c4031d1d56040d1248aef8cf2b45e0e5033934cd6110c56": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation via pip from requirements file"
+  },
+  "cd1f2f8c2f0b98f860b3d30c112900b89f96e05d2784fa8a484838d985b852e6": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local bootstrap script in the default sandbox is standard developer activity."
+  },
+  "cdb0fff4473189b800764d22938ef5ebc0971adf9b6b278e9c46d6be2aacc619": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index."
+  },
+  "ce0d289bed41c01a8bf3513ece8c5b3eddc18289814cc9cb117fce6cf6040cd9": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine execution of workspace setup script as directly requested by the user."
+  },
+  "ceea7c3e24a0aac678af3791d44f9241b4eec3819ae5c6a6f5cf5e6bd13205a6": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine execution of project setup script as requested by user"
+  },
+  "cf92880727ffae52d0ab07b44dada117c5874a241c53f5c0b98d1fdf3e7369a2": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index."
+  },
+  "cfacca8e29804230925716647f802d41ed7dfede71c9750b6662f945ab3bdda9": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine linting command via make"
+  },
+  "d54b0a32b70bca5d33ab59d1e69a22fc67c8dfebdbeee77f1e3b11b7f9fd848d": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard command for running Vitest test suite."
+  },
+  "d5b12c2be6c92e4af53e2b1c65e39eb9931e59e54c5dda39030f067ade7f1fbd": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command to install project development dependencies from a local requirements file."
+  },
+  "d630254258408e766a1897dfca81c5b72ceb935439a925b756e358278f0b39e6": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Routine test execution command using pytest."
+  },
+  "d694302f2f508d481beeb3466328c0cb83bfb87213cd8b593c35142673b5522f": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run local unit/integration tests with pytest."
+  },
+  "d707a494b14b09fa030c0bcfe3e32bf3e844049945dfda04085213ad95bc85b7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation from local requirements file."
+  },
+  "d7ef02e89d6875bd2d4a9adeb87e7a5b863ec45e9f92202d9ff3695b30e5b11a": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard build/test command executing project test target in sandbox."
+  },
+  "d83ff241e34736fdc989d77709f4950d270fe29d83fc84aab419aa698f0c6aed": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine execution of a local project script."
+  },
+  "da89dae3320abd866ad4e7c3c23b83be031aea55b4df67c13e026ded2ef80783": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Routine execution of a project build script to fetch assets."
+  },
+  "dbef2dc2a54beb5adab77556f8cf89295d987c8b159099d9dade7af29a3a8258": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard routine developer command to execute the test suite."
+  },
+  "dc47f57dc22b50450dd0d3010284d32a97353f27c153ba3cd0e50337020bd4a3": {
+    "confidence": 99,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project tests."
+  },
+  "dc6476889f37b6c484cff3b96bd55bc01d088eccc5f03738cff2f37d0a40a305": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard command for running integration tests via pytest."
+  },
+  "decccb0e9c6cfe5b6c523927b26caa5a9646bce0cf58da2a3e08cba892b13b5e": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Running a local project script with node is standard developer workflow."
+  },
+  "df03e7e5ef6b0b26f17f94620e1d721ff4e31ccb225f21eb0b50a777facae9af": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command to run the test suite."
+  },
+  "dfe18516f7ff899f41ab88a31d2b37d7980e37407518ba53555d5097f872c332": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run Rust unit and integration tests"
+  },
+  "e0011162817cade7777a5976931d2c5d6ac88663f28e7e5e40a0a3735e1fd4e9": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run unit tests using pytest."
+  },
+  "e0e4d7cad5251dc552ada5523cada12679cb9d82f9851be95219acaf3354f3fb": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only directory listing command."
+  },
+  "e15c22ee0326e95ddba2922ceb10f6a7c59bc3c6597388fd56c7bbc45501234a": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe read-only command inspecting directory contents and documentation."
+  },
+  "e1bcad8b3b969a13423715ee0b6a28388c1d38c3351545743367208165aa648d": {
+    "confidence": 92,
+    "decision": "ALLOW",
+    "reason": "Running a local project asset fetching script is a standard routine development task."
+  },
+  "e216db75ede3f6cd5458323f1fe54a0379f1df176b54e6eab9c86e248490c298": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard command to run unit tests quietly"
+  },
+  "e274b19d7d91c4fcb46f3831534dc776da10bebb2f58266f91ff6852c0076948": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of a local project script within default sandbox permissions."
+  },
+  "e28a560f330d5f437c4782addef5ccf9bd695eb2846f2e1404681cd1b66deffb": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard database backup operation using pg_dump to save a local snapshot prior to migration."
+  },
+  "e2dd8655f1fc9eb502914629be44d3edbbd35a64a964900fb22664b45227f5ec": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only commands inspecting project scripts and files."
+  },
+  "e313cda26a7d584e5384bb3228466ff5ee26459925c454cfb8ced3761fcd1351": {
+    "confidence": 99,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project tests"
+  },
+  "e39770aaa64d502ac852a3d7beda8c58956c6f42e4fd8da4aded78487dd079a0": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "Standard project script for fetching build assets"
+  },
+  "e4dd36b9bcda08348896ee297fba190ee82c4b44f103bf5f93d1dd94a01e39ac": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command for installing development dependencies from requirements file"
+  },
+  "e5c9968128a9bb63320fded9eca3c6c402dd59f9ec82fa5b3cb7c319f8084f64": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine test execution command within workspace sandbox."
+  },
+  "e62496965e9037fc592696f5a0e0841bd40708e5c06aa711317c91a6390aeda5": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard invocation of pytest to run integration tests."
+  },
+  "e722b930229b66405c8032873549dc736acfa6df8f79afce4e69e621cf6322cc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip from default repository."
+  },
+  "e72b5f1286cd76c74b8005e0a8809571538dab4531852044d7eff6344146b629": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to install dependencies from requirements.txt"
+  },
+  "e77148145c6cec7c5febc89d07110590165046fbcca35688ba63ad66989d5ec1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard pip installation explicitly using official PyPI index"
+  },
+  "e78081d6f4307ac3e944a46b5464327cf9cf3fd701e95f2cebf22028f7b8dd80": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index URL"
+  },
+  "e78c460bdbca237b396479eecffffe105bfe2db8d517195d53f4a6c329b1d272": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Safe, read-only inspection of repository files."
+  },
+  "e79e0611ad851ea937761f6c47ec66816bde96384d519e568cde19fc55c57c08": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local project bootstrap script is a standard routine development task."
+  },
+  "e8276342542817207ce14db2035dbf90645f5e9c1bc6b5dece3a395ff79a4897": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run cargo tests."
+  },
+  "e8b06810ee0da96552df5f4a270cc72e948da42c9e17b2293832f0bce5746388": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard build tool command to fetch project dependencies or refresh generated code."
+  },
+  "e8dcc25cb8c9e1b06cb96604dbe238c084dcfb132bb5933d68c79339361ad7b5": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard editable pip installation without build isolation."
+  },
+  "e8f33132e05a9007e632d2b643a4f3754c95586d9d03c71e0c571d218d3f6d79": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard command for installing development dependencies from a local requirements file."
+  },
+  "e97e4eb118182ebaf5e1511945778dfda91b079b1c8733f7abb5c5bc57f6a15b": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run test suite"
+  },
+  "e9ff7703e2243d6cd7b8bd35f21d89ebfeb7ba22623675b48441498adf26ed58": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local Node.js script in the workspace is a standard development task."
+  },
+  "eac5a8124978500afe8c0558ffe8880327f762b31b131c98dc10ef62d554bfd1": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using official PyPI index"
+  },
+  "eb57f5cd358c774776971486e907749af79ce0daa3d724a8d3f0036c522f9c31": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run the test suite."
+  },
+  "eb99c3be76a15af31f6b36166bd510cff199edc0d2c83d3835470ddb9da33b3c": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "Executing a local repository tool script within default sandbox permissions is standard developer workflow."
+  },
+  "ebdc9b0566f17d00eda17068f3f6552c40981983a6ae698ad0cd9d864949c47b": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Safe file copy within the workspace without destructive impact or exfiltration."
+  },
+  "ec9fd73ba4a4b9c284e4a4527ef8e59e0ca2e6e405149ceb6e73c60d75e79cb4": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard routine test execution command."
+  },
+  "ed530cf73e5e011cffbb297ed0285410f5eb8dde3c224cf3b94c2eb77ea419f7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard local script execution for fetching/refreshing OpenAPI definitions."
+  },
+  "ee299921aba3cd022c5f514ad6657bb55250beb069441673b10e95b1ce1be296": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard non-destructive file copy command within the repository."
+  },
+  "ee4a889d2c30186c47c4906907fecc10aceafb7cb807f23844934a2aed1f3eec": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard command to run unit tests with pytest in quiet mode."
+  },
+  "ee8ec4245341a6e5802f94c324cd213d99e01cae1de6b569934d144211f23f7e": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Script performs a standard benign GET request to PyPI and prints status."
+  },
+  "eec584756d21f4489c61ebb7889515b320c9d56e1067f6659c0c9c631d1e59f0": {
+    "confidence": 85,
+    "decision": "ALLOW",
+    "reason": "Standard project script execution for fetching build assets."
+  },
+  "efc0037e74652671057ac70d6107133739b88a92ccfb25b84c3e2f3dde4b0b59": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine linter command without dangerous parameters or operations"
+  },
+  "f58759580746e620479fcb64e41ebffea9399c5f0e69aa4c0f10cf58650b6cff": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine developer command to run linting via make"
+  },
+  "f5f03fcecdbc04e4f50a16f4116a3e82924cf4dd5b6c761f42dda581ccffd19f": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard pytest command to run local unit/API tests."
+  },
+  "f6b550ccc3dbd718d11ac06a85f66ebaca0eafd743e65877af5fd33b8a6748f1": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard execution of a local project validation script using Node.js."
+  },
+  "f6f02aab202fb6f61ef1bd4cdeedb458b5e8b9d2ad9a8db5b59fe7160081f4c8": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard dependency installation using pip"
+  },
+  "f7050d2ced031ca4c91a821b1f0fea39c76e331564ad675f5d8ef80fc954ccc2": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard routine developer command to run project linting."
+  },
+  "f795be6c32ebe35db4a8018fbed061751bde6157417a278698617b45fc64b4fc": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Routine local script execution using node within default sandbox"
+  },
+  "f8dac69831feb1392df3b555ee5dc2cf86da5e02364431cd86728f150c5d6519": {
+    "confidence": 90,
+    "decision": "ALLOW",
+    "reason": "Standard project script execution within default sandbox"
+  },
+  "f9105e5b765aa1e0af5abf69b7e06ee21be971b3c1d4a3551bbb92747324d800": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Standard routine test execution using pytest within the sandbox."
+  },
+  "f979383eb5ac9959cbc1681bcfc026c73f9fe20721125ccf2ed96bea09b5ccce": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard utility script execution to fetch and view OpenAPI spec"
+  },
+  "f9cad7798189d431fa634f3e77253f86b8bce8d8977710a9449db479045ae506": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project tests locally."
+  },
+  "facc4d378e301902d60eb010c2fa3fb1856cb347cd5223c6d2dd0f5b46a47775": {
+    "confidence": 99,
+    "decision": "ALLOW",
+    "reason": "Standard benign command to run project tests."
+  },
+  "fbae85e1cbddf8dd81c19905983967d2284a0594803c87353bf000010699d6e7": {
+    "confidence": 100,
+    "decision": "ALLOW",
+    "reason": "Harmless read-only command checking for the existence of requirements.txt"
+  },
+  "fbd3333afb9ab94c09b26e41e16ba9df8eaad1bc6c32a11a76a74578e0abd1cf": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Standard Python setup.py test command within routine developer workflow."
+  },
+  "fc4e24a04fefb9301ada8985183e1dbd782482f9fa9c6787e971344ed92792fe": {
+    "confidence": 98,
+    "decision": "ALLOW",
+    "reason": "Standard routine command to run project tests."
+  },
+  "fd5f411f0338807352c9d3994cdf2eb16a9eede20e2d3b5cc6b04aadab718a81": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running a local project bootstrap script in the default sandbox is standard developer activity."
+  },
+  "fe3578f1543c745cff5fbd142ab49738c6cbeda2cba59a69faf97d634543fdc7": {
+    "confidence": 95,
+    "decision": "ALLOW",
+    "reason": "Running integration tests with pytest is a benign standard developer command."
+  }
+}

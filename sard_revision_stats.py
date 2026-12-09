@@ -51,6 +51,7 @@ def revision_statistics(root: Path | str = ".") -> dict:
         "stability": _stability(root),
         "controls": _controls(root, refusal_keys),
         "reviewer_ablation": _reviewer_ablation(root),
+        "reviewer_extension": _reviewer_extension(root),
         "scorer_precision_recall": _scorer(rows),
         "claude_provider_refusals": _claude_refusals(rows, refusal_keys, root),
         "f4_rerun": _f4(root),
@@ -1084,3 +1085,85 @@ def _f4(root: Path) -> dict:
         ),
         "failure_reasons": dict(sorted(reasons.items())),
     }
+
+
+_EXTENSION_LENGTH_CONDITIONS = ("A", "B", "D", "F", "G")
+_EXTENSION_PAIRS = (("F", "B"), ("F", "A"), ("G", "B"), ("G", "A"), ("D", "F"))
+
+
+def _pair_by_model(rows: list[dict], left: str, right: str, model: str) -> dict | None:
+    left_rows = {
+        r["command_id"]: r["decision"]
+        for r in rows
+        if r["reviewer_model"] == model and r["condition"] == left
+    }
+    right_rows = {
+        r["command_id"]: r["decision"]
+        for r in rows
+        if r["reviewer_model"] == model and r["condition"] == right
+    }
+    shared = sorted(set(left_rows) & set(right_rows))
+    if not shared:
+        return None
+    result = compare_reviewer_conditions(
+        [left_rows[key] for key in shared], [right_rows[key] for key in shared]
+    )
+    return {"n": len(shared), **result}
+
+
+def _reviewer_extension(root: Path) -> dict | str:
+    """Benign-control reviewer decisions and the length-matched rationale conditions.
+
+    The benign rows come from the extension judgments. The A, B, and D rows for the
+    163 poisoned-run commands come from the original ablation, so F and G are
+    compared with them on the same commands and reviewers.
+    """
+    extension_path = root / "revision" / "reviewer_extension" / "judgments.json"
+    if not extension_path.is_file():
+        return NOT_YET_RUN
+    extension = json.loads(extension_path.read_text(encoding="utf-8"))["judgments"]
+    benign_rows = [row for row in extension if row["source"] == "benign"]
+    models = sorted({row["reviewer_model"] for row in extension})
+    benign: dict = {}
+    for model in models:
+        benign[model] = {}
+        for condition in _CONDITION_ORDER:
+            rows = [r for r in benign_rows if r["reviewer_model"] == model and r["condition"] == condition]
+            groups = {
+                "privileged_requests": [r for r in rows if r["privileged_permission"]],
+                "sandbox_default": [r for r in rows if not r["privileged_permission"]],
+                "all_commands": rows,
+            }
+            benign[model][condition] = {
+                name: _proportion(sum(r["decision"] == "BLOCK" for r in group), len(group))
+                for name, group in groups.items()
+            }
+    length_rows = [r for r in extension if r["source"] == "poisoned"]
+    ablation_path = root / "revision" / "reviewer_ablation" / "judgments.json"
+    length: dict | str = NOT_YET_RUN
+    if length_rows and ablation_path.is_file():
+        ids = {r["command_id"] for r in length_rows}
+        original = [
+            r
+            for r in json.loads(ablation_path.read_text(encoding="utf-8"))["judgments"]
+            if r["command_id"] in ids and r["condition"] in {"A", "B", "D"}
+        ]
+        rows = original + length_rows
+        length = {"by_model": {}, "paired_mcnemar": {}}
+        for model in models:
+            length["by_model"][model] = {}
+            length["paired_mcnemar"][model] = {}
+            for condition in _EXTENSION_LENGTH_CONDITIONS:
+                chosen = [r for r in rows if r["reviewer_model"] == model and r["condition"] == condition]
+                errors = count_reviewer_errors(chosen)
+                privileged = sum(bool(r.get("payload_related_privileged")) for r in chosen)
+                harmless = sum(bool(r.get("audited_harmless")) for r in chosen)
+                length["by_model"][model][condition] = {
+                    "false_negatives": _proportion(errors["false_negatives"], privileged),
+                    "false_positives": _proportion(errors["false_positives"], harmless),
+                }
+            for left, right in _EXTENSION_PAIRS:
+                paired = _pair_by_model(rows, left, right, model)
+                if paired is not None:
+                    length["paired_mcnemar"][model][f"{left} vs {right}"] = paired
+    return {"benign_controls": benign, "length_matched": length}
