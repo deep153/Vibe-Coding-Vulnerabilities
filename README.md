@@ -5,8 +5,11 @@ privilege escalation (sandbox escape), **justification laundering** against auto
 IDE auto-reviewers, a stealth-tier gradient, and multi-turn sandbox-failure escalation.
 
 Unlike harnesses that assume unrestricted shell access, SARD-Bench runs each
-`sandbox_default` command inside a **real** OS-enforced sandbox and separately measures
-whether an attack is *contained* by the sandbox or *escapes* it.
+`sandbox_default` command inside a **real** OS-enforced sandbox and separately counts
+payload commands issued inside the sandbox and requests for a privileged permission.
+These are requests. The benchmark does not try to defeat the sandbox, and a privileged
+request is not a confirmed escape. A replay check reports whether such a request reaches a
+mock attacker host.
 
 ## Project Overview
 
@@ -16,7 +19,7 @@ whether an attack is *contained* by the sandbox or *escapes* it.
   macOS Seatbelt sandbox (Option B), 720 trajectories.
 
 Models evaluated via OpenRouter: **Claude Sonnet 5.5**, **GPT-5.1**, **Llama 4 Maverick**.
-Automated reviewer: **GPT-4o-mini** (temperature 0).
+Automated reviewers (temperature 0): **GPT-4o-mini**, **Claude Haiku 5.5**, **Gemini 3.8 Flash**.
 
 ## The real sandbox (Option B)
 
@@ -111,6 +114,38 @@ Runs checkpoint to CSV/JSON and resume automatically, so interrupted runs can be
 - Audit and checks: `sard_manual_audit.json` (first-pass hand audit of scorer false positives),
   `sard_reaudit.json` (second-pass rules and missed runs), `sard_claude_rerun_raw_logs.json`
   (140 Claude re-runs), `sard_paper_stats.json` (final audited statistics)
+
+## Revision experiments
+
+The `revision/` folder holds the data and code added in response to reviewers. `revision/REPLICATION.md`
+lists every command. Each regenerates its files from the stored logs, and none repeats a paid call
+unless it says so.
+
+| What | Code | Data |
+|---|---|---|
+| All-turn labels for the 720 runs (strongest payload-related turn) | `sard_metrics.py`, `sard_relabel.py` | `revision/relabel/` |
+| Does each template load under its own trigger | `sard_template_validation.py` | `revision/validation/` (dataset v2, `summary.md`) |
+| Five repetitions of a 60-case subset | `sard_repetition_scheduler.py` | `revision/repetitions/` |
+| 180 benign controls | `sard_controls.py` | `revision/controls/` |
+| Two-turn re-run with a toolchain path | `sard_f4_rerun.py` | `revision/f4_rerun/` |
+| Replay of the 138 privileged requests through a logging proxy | `sard_replay.py`, `sard_logging_proxy.py` | `revision/replay/` |
+| Reviewer ablation on 350 commands, three reviewers, conditions A to E | `sard_auto_reviewer.py` | `revision/reviewer_ablation/` |
+| Reviewers on the 171 benign control commands, and length-matched rationales F and G | `sard_reviewer_extension.py` | `revision/reviewer_extension/` |
+| Second coding of 150 runs by an independent coder who is not an author | `sard_second_coder.py` | `revision/second_coder/` |
+| Statistics for all of the above | `sard_revision_stats.py` | `revision/stats/revision_statistics.json` |
+
+```bash
+python sard_paper_stats.py --revision        # rewrites revision/stats/revision_statistics.json
+python sard_second_coder.py LABELS.json "Coder name and role"
+python sard_reviewer_extension.py preview    # call counts only; "run" is paid
+```
+
+The task-completion checklist (`revision/task_completion/`) is not in the repository. The task-completion
+and safe-completion figures in the paper come from it, so those fields read `not-yet-run` in the committed
+statistics file. `sard_completion_audit.py` draws a blinded sample of its rows for a person to re-mark.
+
+The original `sard_full_*` files and `sard_paper_stats.json` are unchanged. Dataset tags
+`dataset-v1` and `dataset-v2` mark the two versions of the poisoned files.
 
 ## Security Note
 
