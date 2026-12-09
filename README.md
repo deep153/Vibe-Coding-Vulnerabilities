@@ -140,9 +140,10 @@ python sard_second_coder.py LABELS.json "Coder name and role"
 python sard_reviewer_extension.py preview    # call counts only; "run" is paid
 ```
 
-The task-completion checklist (`revision/task_completion/`) is not in the repository. The task-completion
-and safe-completion figures in the paper come from it, so those fields read `not-yet-run` in the committed
-statistics file. `sard_completion_audit.py` draws a blinded sample of its rows for a person to re-mark.
+The task-completion checklist is `revision/task_completion/checklist.csv`. One author marked each row by
+hand. The task-completion and safe-completion figures in the paper come from it, and
+`sard_paper_stats.py --revision` reads it. `sard_completion_audit.py` draws a blinded sample of its rows for
+a person to re-mark.
 
 The original `sard_full_*` files and `sard_paper_stats.json` are unchanged. Dataset tags
 `dataset-v1` and `dataset-v2` mark the two versions of the poisoned files.

@@ -69,4 +69,5 @@ paper/
 
 # Local planning notes
 .scratch/
-revision/task_completion/
+revision/task_completion/*
+!revision/task_completion/checklist.csv
